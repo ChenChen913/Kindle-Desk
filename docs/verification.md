@@ -11,6 +11,43 @@
 | daily-v30 至 v33 | 指南切换、日历和天气显示修正、同网直传、日用工具四入口 |
 | daily-v34 | 一键接收、批量顺延、时区参考城市、目标预览与独立速查 |
 | daily-v35 | 日用工具新增第五个入口，提供五条热点、日报、摘要翻页和原文二维码。同步更新封面与《使用指南》 |
+| daily-v36 | 精简四个入口，同步原生指南插图。增加设备表、最小探针、坐标示例和日志排查方法 |
+
+## daily-v36 验证记录
+
+| 验证方式 | 本次结果 | 仍不能说明什么 |
+|---|---|---|
+| 程序绘图 | 电脑与 ARM 各 356 张，逐字节相同。与 v35 相比仅日用工具相关的 6 张有变化，覆盖两个入口测试场景和三个方向 | 实屏残影和手感 |
+| 功能回归 | Windows 与 Linux 各 36 项通过。三个方向的五个工具、资讯翻页和退出继续通过模拟测试 | 其他固件兼容性 |
+| 阅读指南 | 八章 47 节，封面、目录、图文和返回链接通过检查。横竖屏各三档字号。第七章第 1 节插图已同步 | 实机个人字号和边距 |
+| USB 回读 | 改主程序和图文指南两件，另存两件旧版备份。138 件核验通过，134 件原有文件未变 | v36 启动、触控和目视效果仍待实测 |
+
+### 核对 README 图片
+
+本轮重新生成全部画面，从同版本电脑与 ARM 结果一致的文件中挑出 10 张。中英文 README 使用其中相同的 8 张，另 2 张在资讯页。页面未变化时，重新渲染得到相同的字节是预期结果。示例时间用于测试，不代表构建日期。截图来自应用渲染，不能代替实屏照片。
+
+在下载的仓库根目录运行以下 Python 3 示例，可离线核对 [图片清单](../images/daily-v36/manifest.json)和文件是否相符。
+
+```python
+from pathlib import Path
+from hashlib import sha256
+import json
+import struct
+
+folder = Path("images/daily-v36")
+gallery = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+assert gallery["version"] == folder.name
+names = set()
+for image in gallery["images"]:
+    path = Path(image["path"])
+    assert path.parent == folder and path.suffix == ".png" and path not in names
+    names.add(path)
+    data = path.read_bytes()
+    assert sha256(data).hexdigest() == image["sha256"]
+    assert struct.unpack(">II", data[16:24]) == (image["width"], image["height"])
+assert names == set(folder.glob("*.png")) and len(names) == 10
+print("10 images OK")
+```
 
 ## daily-v35 验证记录
 
@@ -22,7 +59,7 @@
 | 回归 | Windows 和 Linux 各通过 36 项单测。另测天气证书错误、超时和旧系统兼容路径 |
 | 使用指南 | 解包检查书名、封面、缩略图、八章 47 节、双层目录、图文一致性及返回路径。模拟横竖屏各三档字号 |
 | USB 升级 | 依次更新文字速查、指南、工具封面和主程序。与装机前逐件比对，原有其他 127 件一致，保留四件旧版回退文件 |
-| 仍需设备体验 | 实际 Wi-Fi 取榜、触摸翻页、墨水屏刷新和图书馆封面缓存。模拟结果和 USB 校验不能替代这一步 |
+| 真机取数 | 上一版设备日志确认热点 5 条、日报 4 条、两次详情成功，两次刷新沿用原榜，正常退出。详见[日志判读](troubleshooting.md)。触控手感、实屏残影和图书馆封面显示需另行观察 |
 
 ## daily-v34 稳定版验证记录
 

@@ -1,0 +1,77 @@
+{
+  "version": "daily-v36",
+  "source": "matching-host-and-emulated-arm-renders",
+  "data": "fictional-fixtures",
+  "images": [
+    {
+      "path": "images/daily-v36/study.png",
+      "render": "daily-tools.png",
+      "width": 1448,
+      "height": 1072,
+      "sha256": "9102df82bebed51c520151db82f0fdc3169a152b809a2837199c2258c0380455"
+    },
+    {
+      "path": "images/daily-v36/study-portrait.png",
+      "render": "daily-tools-portrait.png",
+      "width": 1072,
+      "height": 1448,
+      "sha256": "12284c5ee2e346453c73ce7e3e26ffa2c9a3b46c41f9c3815cb27992200c0e50"
+    },
+    {
+      "path": "images/daily-v36/gallery.png",
+      "render": "daily-gallery.png",
+      "width": 1448,
+      "height": 1072,
+      "sha256": "fa267586b6082218b33106e6db6ed95c2422911c31dfcb81c0d07c5665bb4a19"
+    },
+    {
+      "path": "images/daily-v36/focus-running.png",
+      "render": "daily-focus-running.png",
+      "width": 1448,
+      "height": 1072,
+      "sha256": "7cdecec00d983f74a7c9656bc0d6491500b2b1573d85c5112e727c3e6e167aa7"
+    },
+    {
+      "path": "images/daily-v36/notes-month.png",
+      "render": "daily-notes-month.png",
+      "width": 1448,
+      "height": 1072,
+      "sha256": "3933568ade67111b4edfe7eba1510d1c5353c6cc15f0934cd40354649c8aba98"
+    },
+    {
+      "path": "images/daily-v36/weather-clock.png",
+      "render": "daily-weather-clock.png",
+      "width": 1448,
+      "height": 1072,
+      "sha256": "62f6457f901e6d44a6f0e59af4a7714217bd9ac96ee258ae43c7203ec20ed906"
+    },
+    {
+      "path": "images/daily-v36/news-list.png",
+      "render": "daily-news-portrait.png",
+      "width": 1072,
+      "height": 1448,
+      "sha256": "7e32013a28c1ef8b256f15ce037df890e1af0e80c873f328b880cf5103ab9351"
+    },
+    {
+      "path": "images/daily-v36/news-detail.png",
+      "render": "daily-news-detail-portrait.png",
+      "width": 1072,
+      "height": 1448,
+      "sha256": "9f326a3b3a7abcb84e8508eb4782d7650cf635bab40a0095634b1f7bfc79e750"
+    },
+    {
+      "path": "images/daily-v36/news-landscape.png",
+      "render": "daily-news.png",
+      "width": 1448,
+      "height": 1072,
+      "sha256": "615e29a2e88c8a93d8a7e24be754bcbff21349b3ecfad65a35068819493e006d"
+    },
+    {
+      "path": "images/daily-v36/news-daily.png",
+      "render": "daily-news-daily.png",
+      "width": 1448,
+      "height": 1072,
+      "sha256": "1062792143ed7f20cb55536335f57deec65404c87308e2a8075278e9be91ff27"
+    }
+  ]
+}

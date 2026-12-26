@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "project": "Kindle Desk",
+  "release": "daily-v36",
+  "documented_on": "2026-12-26",
+  "scope": "one owner-identified device with a working native launcher",
+  "device": {
+    "model": "Kindle Paperwhite 3",
+    "alias": "PW3",
+    "kindle_generation": 7,
+    "paperwhite_generation": 3,
+    "year": 2015,
+    "firmware": "5.16.2.1.1",
+    "build": "409747 002"
+  },
+  "observed": {
+    "usb": {
+      "volume_label": "Kindle",
+      "filesystem": "FAT32",
+      "volume_bytes": 3265167360,
+      "device_mount": "/mnt/us"
+    },
+    "display": {
+      "width_px": 1072,
+      "height_px": 1448,
+      "origin": [
+        0,
+        0
+      ],
+      "server": "X11",
+      "visual": "StaticGray",
+      "depth": 8,
+      "bits_per_pixel": 8
+    },
+    "features": [
+      "frontlight",
+      "touch",
+      "wifi",
+      "LIPC",
+      "library script launcher"
+    ]
+  },
+  "product_reference": {
+    "diagonal_inches": 6,
+    "ppi": 300,
+    "grayscale_levels": 16,
+    "usb": "2.0 Micro-B",
+    "wifi": "802.11 b/g/n",
+    "source": "https://d1ergij2b6wmg5.cloudfront.net/EC/Kindle_User_Guide_EN-US.pdf#page=47"
+  },
+  "application": {
+    "logical_orientations_cw": [
+      0,
+      90,
+      270
+    ],
+    "compiler": "Zig 0.14.1",
+    "target": "arm-linux-musleabi",
+    "abi": "ELF32 little-endian ARM EABI5 soft-float static",
+    "ui": "XCB and PlutoVG",
+    "uses_native_reader_for_guide": true,
+    "modifies_native_home": false
+  },
+  "unverified_on_this_unit": [
+    "cpu_model",
+    "ram_bytes",
+    "cellular_variant",
+    "kernel_release",
+    "panel_revision",
+    "battery_health"
+  ],
+  "validation": {
+    "device_news_fetch": "daily-v35",
+    "installed_and_read_back": "daily-v36",
+    "device_visual_review_v36": "pending",
+    "simulated_screens_compared": 356,
+    "other_models": "untested"
+  }
+}

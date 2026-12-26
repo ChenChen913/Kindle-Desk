@@ -4,15 +4,32 @@
 
 Use a Kindle as a desk clock, focus timer, calendar and news reader. Books still open in the native Kindle reader. Exit the tools to return to the original library. The system home screen stays intact.
 
-**daily-v35** · Kindle Paperwhite 3 (7th generation) · Firmware 5.16.2.1.1 · 1072 × 1448 E Ink display
+**daily-v36** · Kindle Paperwhite 3 (7th generation) · Firmware 5.16.2.1.1 · 1072 × 1448 E Ink display
 
-| Daily Tools | Clock faces |
+| Daily Tools · five entries | Clock, weather and daylight |
 |:---:|:---:|
-| ![Five tools with AI news on the bottom row](images/study.png) | ![Nine clock faces](images/gallery.png) |
-| **Focus timer** | **Calendar and tasks** |
-| ![A Pomodoro session](images/focus-running.png) | ![Monthly view](images/notes-month.png) |
+| ![Landscape tool screen](images/daily-v36/study.png) | ![Weather clock](images/daily-v36/weather-clock.png) |
 
-This repository documents a personal device project. It contains guides, simulated screenshots and verification notes. The steps below assume a device with the required native runtime and the application already installed. The firmware, source tree, installation bundles and device backups are kept separately.
+## Developer reference
+
+This is a record of one device with a working native launcher. It includes design notes, standalone examples and troubleshooting cases. The full application source, firmware and installation packages are not distributed here. The following references are in Chinese, with a machine-readable device profile.
+
+| Goal | Start here |
+|---|---|
+| Check compatibility | [Device profile](docs/device.md) · [JSON](docs/device.json) |
+| Build a first test program | [Minimal ARM probe, compiler command, touch transforms and release checklist](docs/development.md) |
+| Investigate an apparent crash or a stalled connection | [Symptoms, log fields and repeatable checks](docs/troubleshooting.md) |
+| Work with an AI assistant | [Portable context and task template](AI_CONTEXT.md). Include your own device model, complete firmware and redacted observations. |
+
+The reference device is a 2015 Paperwhite 3, firmware 5.16.2.1.1, build 409747 002. The [product specifications](https://d1ergij2b6wmg5.cloudfront.net/EC/Kindle_User_Guide_EN-US.pdf#page=47) list a 6-inch 300 ppi display with 16 gray levels. The actual X11 application sees 1072 × 1448 pixels, 8-bit StaticGray. Landscape uses a 1448 × 1072 logical canvas with inverse touch mapping. The FAT32 USB volume on this unit is approximately 3.04 GiB.
+
+The project uses Zig 0.14.1 to build a static ARM EABI5 soft-float executable. The emulator CPU setting does not establish the hardware CPU model. Other devices and firmware versions need a fresh check.
+
+**Lessons learned.** A launcher can exit cleanly before a book opens. Check the foreground transition separately. Test rotation by transforming each corner forward and back. Distinguish outgoing weather requests, incoming phone transfers and QR links opened directly on the phone.
+
+| Clock faces | Focus timer | Calendar |
+|:---:|:---:|:---:|
+| ![Clock faces](images/daily-v36/gallery.png) | ![Focus timer](images/daily-v36/focus-running.png) | ![Calendar](images/daily-v36/notes-month.png) |
 
 ## Getting started
 
@@ -32,9 +49,9 @@ Open **日用工具** (Daily Tools) in the Kindle library. Use the upper-right c
 
 ## AI news
 
-| Trending now | Story detail |
-|:---:|:---:|
-| ![Five fictional headlines](images/news-list.png) | ![Example summary and source action](images/news-detail.png) |
+| Daily Tools · portrait | Trending now | Story detail |
+|:---:|:---:|:---:|
+| ![Icon and title only](images/daily-v36/study-portrait.png) | ![Five sample headlines](images/daily-v36/news-list.png) | ![Sample summary](images/daily-v36/news-detail.png) |
 
 1. Connect to Wi-Fi and choose **每日 AI 资讯**. The reader takes ranks 1–5 from [AIHOT](https://aihot.news/hot) in source order. Incomplete rankings produce a retry message.
 2. Tap a headline to fetch its summary. Page through long text or move between stories. The QR code is generated locally. Your phone connects directly to the linked website without opening a port on the Kindle.
@@ -50,7 +67,9 @@ Clocks, calendar tables, location presets, daylight estimates, target dates, tim
 
 A static ARM application uses C99, XCB and PlutoVG. The Kindle can operate independently of a PC. Before an upgrade, back up the current application files, library entries, books and reading records. Merge only the intended files, preserve all `.sdr` folders and verify the written files before disconnecting. Other models and firmware versions are unverified.
 
-The v35 checks include live HTTPS in ARM emulation, rendering in both orientations and a readback of the installed files. On-device Wi-Fi and touch interactions for news still need a hands-on check.
+Device logs from v35 confirmed five trending items, four highlights in one daily edition and two successful detail requests. In v36 the four upper tool cards keep only an icon and title. The guide illustrations have been updated. Both files were installed and checked by USB readback. A hands-on visual review of v36 is pending.
+
+All eight README images and two additional news illustrations were rendered again with fixed sample data in v36. The desktop and emulated ARM builds produced identical files across 356 screens. The [image manifest](images/daily-v36/manifest.json) records dimensions and SHA-256 hashes. These images show application output, not photos of the panel.
 
 ## License
 

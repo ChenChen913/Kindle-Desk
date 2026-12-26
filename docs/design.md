@@ -1,6 +1,6 @@
 # 程序结构与数据流
 
-[返回项目主页](../README.md)
+[返回项目主页](../README.md) · [设备实测参数](device.md) · [独立开发示例](development.md) · [踩坑记录](troubleshooting.md)
 
 ## 从图书馆启动
 

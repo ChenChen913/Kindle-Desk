@@ -4,6 +4,8 @@
 
 在 Kindle 上打开「日用工具 → 每日 AI 资讯」。设备直接访问 AIHOT，首屏五条，点标题读摘要，另有独立的日报栏目。截图是程序使用虚构内容生成的排版示例。
 
+[真机取数日志的含义](troubleshooting.md) · [本版图片清单](../images/daily-v36/manifest.json)
+
 ## 需要联网吗？会扣 Token 吗？
 
 | 问题 | 回答 |
@@ -24,13 +26,13 @@
 3. 打开某条时，才将接口提供的 storyPublicId 带入 `GET /api/v1/stories/{publicId}`。优先显示事件综述，其次显示返回的报道摘要。无法取得详情时仍保留标题和已有链接。
 4. 二维码在本机生成。链接优先选原报道，缺失时改用 AIHOT 站内页。手机用相机打开，访问的是外部网站，无需 Kindle 开启手机直传端口。
 
-![横屏显示五条热点，内容为虚构示例](../images/news-landscape.png)
+![横屏显示五条热点，内容为虚构示例](../images/daily-v36/news-landscape.png)
 
 ## 日报是另一栏
 
 选「AI 日报」才请求 [dailies/latest](https://aihot.news/api/v1/dailies/latest)。按实际期号读取 highlights、sections 和 flashes，按条目标识去重，最多展示五条。重点不足五条时按实有数量显示。站点按北京时间 08:00 出刊，正文标明实际期号。当天尚未发布时仍沿用上一期的日期。
 
-![AI 日报横屏重点，内容为虚构示例](../images/news-daily.png)
+![AI 日报横屏重点，内容为虚构示例](../images/daily-v36/news-daily.png)
 
 ## 从请求到屏幕
 
