@@ -2,13 +2,15 @@
 
 [简体中文](README.md) · **English**　｜　[Usage](docs/usage.md) · [News and costs](docs/ai-news.md) · [Design](docs/design.md) · [Verification](docs/verification.md) (Chinese)
 
-Use a Kindle as a desk clock, focus timer, calendar and news reader. Books still open in the native Kindle reader. Exit the tools to return to the original library. The system home screen stays intact.
+I gave my white Kindle Paperwhite 3 five new tools, including a desk clock, a focus timer and a daily planner.
+
+**Import and read books as usual.** After jailbreaking this PW3 and installing Kindle Desk, I tested importing books and opening them from the original library. The home screen, library and reading interface still look and work the way they did before.
 
 **daily-v36** · Kindle Paperwhite 3 (7th generation) · Firmware 5.16.2.1.1 · 1072 × 1448 E Ink display
 
 | Daily Tools · five entries | Clock, weather and daylight |
 |:---:|:---:|
-| ![Landscape tool screen](images/daily-v36/study.png) | ![Weather clock](images/daily-v36/weather-clock.png) |
+| ![Landscape tool screen](images/daily-v36/study.png) | ![Clear skies on the calendar clock, with temperature, sunrise and sunset](images/daily-v36/weather-clock.png) |
 
 ## The test device at a glance
 

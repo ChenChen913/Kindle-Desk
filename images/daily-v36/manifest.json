@@ -40,10 +40,10 @@
     },
     {
       "path": "images/daily-v36/weather-clock.png",
-      "render": "daily-weather-clock.png",
+      "render": "daily-weather-clear.png",
       "width": 1448,
       "height": 1072,
-      "sha256": "62f6457f901e6d44a6f0e59af4a7714217bd9ac96ee258ae43c7203ec20ed906"
+      "sha256": "36785d4a1814144773244d0a00b93d239ccfb0f467d7d5c3d8df5d6f3744a3ea"
     },
     {
       "path": "images/daily-v36/news-list.png",
