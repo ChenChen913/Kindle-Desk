@@ -8,7 +8,10 @@
 
 | 项目 | 参考值 | 依据与用途 |
 |---|---|---|
-| 产品 | Kindle Paperwhite 3，Paperwhite 第三代，Kindle 第七代，2015 款 | 机主识别，结合 [Amazon 当年发布资料](https://press.aboutamazon.com/uk/2015/6/amazon-introduces-new-kindle-paperwhite-the-most-popular-kindle-now-even-better-only-109-99)确认代际 |
+| 产品 | Kindle Paperwhite 3，Paperwhite 第三代，Kindle 第七代，2015 款 Wi-Fi 版 | 机主识别，结合 [Amazon 当年发布资料](https://press.aboutamazon.com/uk/2015/6/amazon-introduces-new-kindle-paperwhite-the-most-popular-kindle-now-even-better-only-109-99)确认代际 |
+| 使用年限 | 约 2017 年开始使用，至 2026 年 12 月约 9 年 | 机主估计，产品年份与启用年份分开记录 |
+| 亚马逊账号 | 当时已有账号且设备已注册 | 仅描述样机条件，不公开账号标识。[未注册、无账号与其他机型](compatibility.md) |
+| 改造历史 | WinterBreak2 v1.1.0，重启标记记录 jb.sh v2.7.0 | 当年材料与真机记录相互核对。仍须单独验证应用入口和退出 |
 | 固件 | 5.16.2.1.1，构建标识 409747 002 | USB 共享区 `system/version.txt`。移植前在设备信息页再核对 |
 | 可见屏幕 | 竖屏 1072 × 1448 px，原点 (0, 0) | 原生只读探针与 X11 窗口日志相符。只读探针取 xres、yres，不用虚拟宽高 |
 | 应用显示 | X11，depth 8、bpp 8、visual class 0（StaticGray） | XCB 读到的像素格式。下一台应重新读取行对齐、颜色映射和字节序 |

@@ -11,7 +11,8 @@
     "paperwhite_generation": 3,
     "year": 2015,
     "firmware": "5.16.2.1.1",
-    "build": "409747 002"
+    "build": "409747 002",
+    "variant": "Wi-Fi"
   },
   "observed": {
     "usb": {
@@ -38,7 +39,8 @@
       "wifi",
       "LIPC",
       "library script launcher"
-    ]
+    ],
+    "setup_history": "WinterBreak2 v1.1.0, jb.sh v2.7.0"
   },
   "product_reference": {
     "diagonal_inches": 6,
@@ -64,16 +66,29 @@
   "unverified_on_this_unit": [
     "cpu_model",
     "ram_bytes",
-    "cellular_variant",
     "kernel_release",
     "panel_revision",
     "battery_health"
   ],
   "validation": {
-    "device_news_fetch": "daily-v35",
+    "device_news_fetch": "daily-v36",
     "installed_and_read_back": "daily-v36",
     "device_visual_review_v36": "pending",
     "simulated_screens_compared": 356,
-    "other_models": "untested"
+    "other_models": "untested",
+    "device_news_details_confirmed": "daily-v35",
+    "device_v36_events": [
+      "top_5",
+      "daily_4",
+      "clock",
+      "normal_exit"
+    ],
+    "simulated_screen_groups_per_orientation": 53
+  },
+  "owner_context": {
+    "approximate_first_use_year": 2017,
+    "approximate_years_in_use_as_of_dec_2026": 9,
+    "amazon_account_at_modification": true,
+    "device_registered_at_modification": true
   }
 }

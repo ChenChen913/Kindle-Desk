@@ -10,6 +10,16 @@ Use a Kindle as a desk clock, focus timer, calendar and news reader. Books still
 |:---:|:---:|
 | ![Landscape tool screen](images/daily-v36/study.png) | ![Weather clock](images/daily-v36/weather-clock.png) |
 
+## The test device at a glance
+
+| Item | Observed or reported |
+|---|---|
+| Model | 2015 Kindle Paperwhite 3, Wi-Fi variant, seventh Kindle generation |
+| Time in use | Owner estimate of first use around 2017, roughly nine years by December 2026 |
+| Account | The owner had an Amazon account and the device was registered at the time of modification. No identifying details are published. |
+| Setup | Existing jailbreak via WinterBreak2, with a working library script launcher. The original system, home screen and library remain available. |
+| Five additions | Desk clock with weather, focus timer, daily notes with target dates, illustrated guide and AI news |
+
 ## Developer reference
 
 This is a record of one device with a working native launcher. It includes design notes, standalone examples and troubleshooting cases. The full application source, firmware and installation packages are not distributed here. The following references are in Chinese, with a machine-readable device profile.
@@ -17,6 +27,9 @@ This is a record of one device with a working native launcher. It includes desig
 | Goal | Start here |
 |---|---|
 | Check compatibility | [Device profile](docs/device.md) · [JSON](docs/device.json) |
+| No account, another firmware or a non-Kindle e-reader | [Platform choices](docs/compatibility.md) |
+| Follow the project from prototype to daily use | [Ten field lessons and a reusable test report](docs/field-notes.md) |
+| Check storage use or release status | [Read-only script](tools/storage_report.py) · [Storage estimates](docs/storage.md) · [Release criteria](docs/release.md) |
 | Build a first test program | [Minimal ARM probe, compiler command, touch transforms and release checklist](docs/development.md) |
 | Investigate an apparent crash or a stalled connection | [Symptoms, log fields and repeatable checks](docs/troubleshooting.md) |
 | Work with an AI assistant | [Portable context and task template](AI_CONTEXT.md). Include your own device model, complete firmware and redacted observations. |
@@ -63,13 +76,21 @@ Open **日用工具** (Daily Tools) in the Kindle library. Use the upper-right c
 
 Clocks, calendar tables, location presets, daylight estimates, target dates, timers, notes and the guide work offline. USB import needs only a cable. Phone transfer requires a trusted local network and uses plain HTTP. Avoid sensitive text. Temporary inbound access is opt-in for that session. Weather updates, online city search, IP location and fresh news need internet access. The application never changes airplane mode.
 
+## What transfers to another device?
+
+Check the exact model, firmware and launcher before choosing a development path. Registration requirements vary by setup. On an unregistered device, start with supported document features or use the desktop examples. On a small or entry-level screen, prioritize text and pagination. On a large or high-end model, recheck the drawing area, input, sleep and refresh behavior. Android e-readers need a platform-specific client. A closed platform may only support a static document.
+
+Static pages are easy to read in daylight and inexpensive to maintain on [E Ink](https://www.eink.com/tech/detail/Benefits). Front lighting, networking and redrawing still use power. This PW3 has a grayscale panel with refresh lag and ghosting. Keep long text entry on a phone or PC. Use a separate alarm for critical reminders and back up notes.
+
 ## Compatibility and maintenance
 
 A static ARM application uses C99, XCB and PlutoVG. The Kindle can operate independently of a PC. Before an upgrade, back up the current application files, library entries, books and reading records. Merge only the intended files, preserve all `.sdr` folders and verify the written files before disconnecting. Other models and firmware versions are unverified.
 
-Device logs from v35 confirmed five trending items, four highlights in one daily edition and two successful detail requests. In v36 the four upper tool cards keep only an icon and title. The guide illustrations have been updated. Both files were installed and checked by USB readback. A hands-on visual review of v36 is pending.
+Device logs from v35 confirmed five trending items, four highlights in one daily edition and two successful detail requests. In v36 the four upper tool cards keep only an icon and title. The guide illustrations have been updated. Both files were installed and checked by USB readback. Device logs for v36 confirm startup, five headlines, four daily highlights, handoff to the clock and normal exit. A hands-on visual review of v36 is pending.
 
-All eight README images and two additional news illustrations were rendered again with fixed sample data in v36. The desktop and emulated ARM builds produced identical files across 356 screens. The [image manifest](images/daily-v36/manifest.json) records dimensions and SHA-256 hashes. These images show application output, not photos of the panel.
+All eight README images and two additional news illustrations were rendered again with fixed sample data in v36. The desktop and emulated ARM builds produced identical files across 356 PNG pairs. Each build rendered 53 screen groups in all three orientations. The [image manifest](images/daily-v36/manifest.json) records dimensions and SHA-256 hashes. These images show application output, not photos of the panel.
+
+The public repository can be used as a development reference today. An independently reproducible build, redistributable dependencies, a tested installer and recovery on a second PW3 are still required for a same-model trial. No other model has been validated.
 
 ## License
 
