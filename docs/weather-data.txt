@@ -1,0 +1,20 @@
+Kindle Desk Clock · 天气数据说明
+
+天气数据由 Open-Meteo 提供
+Weather data by Open-Meteo.com
+https://open-meteo.com/
+
+数据许可为 Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+https://open-meteo.com/en/licence
+
+程序按所选城市的当地时间显示预报模型的当前天气和当日温度范围。
+没有已选地点时不请求天气。
+
+自定义地名查询由 Open-Meteo 提供，地名来自 GeoNames，遵循 CC BY 4.0。
+https://open-meteo.com/en/docs/geocoding-api
+https://www.geonames.org/
+设备简化部分拉丁字母并按需截短地名，坐标保留五位小数，列表显示三位。
+
+温度取整为摄氏度，天气码转换为中文描述和本地绘制的图标。
+缓存保留数据时间。离线预览使用示例数据。

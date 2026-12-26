@@ -1,0 +1,15 @@
+/build/
+/.deps/
+/dist/
+/private/
+/.venv/
+**/__pycache__/
+*.py[cod]
+*.log
+*.key
+.env*
+*.mobi
+*.zip
+*.dat
+*.cfg
+*.sdr/

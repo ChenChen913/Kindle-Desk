@@ -83,12 +83,30 @@
       "clock",
       "normal_exit"
     ],
-    "simulated_screen_groups_per_orientation": 53
+    "simulated_screen_groups_per_orientation": 53,
+    "public_payload_files": 11,
+    "baseline_files_matching": 11,
+    "device_readback_matches": 9,
+    "device_readback_differences": [
+      "clock.png",
+      "timer.png"
+    ],
+    "second_device_clean_install": "pending"
   },
   "owner_context": {
     "approximate_first_use_year": 2017,
     "approximate_years_in_use_as_of_dec_2026": 9,
     "amazon_account_at_modification": true,
     "device_registered_at_modification": true
+  },
+  "public_release": {
+    "tag": "daily-v36-pw3.1",
+    "type": "prerelease",
+    "full_application_source": true,
+    "install": "manual-first-install",
+    "native_environment_required": true,
+    "automatically_detects_hardware": false,
+    "devices_with_evidence": 1,
+    "other_models": "community ports welcome"
   }
 }

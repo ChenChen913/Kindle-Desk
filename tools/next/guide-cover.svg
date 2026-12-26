@@ -1,0 +1,23 @@
+<svg id="cover3" viewBox="0 0 600 810" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="使用指南">
+<rect width="600" height="810" fill="#fff">
+</rect>
+<rect x="3" y="3" width="594" height="804" stroke="black" fill="none" stroke-width="6">
+</rect>
+<g fill="#101010" font-family="Microsoft YaHei, sans-serif" font-weight="700">
+<text x="73" y="229" font-size="105" letter-spacing="8">使用指南</text>
+</g>
+<g stroke="#101010" fill="none">
+<path stroke-width="12" d="M300 398Q202 311 65 345V658Q204 628 300 708Q396 628 535 658V345Q398 311 300 398V708">
+</path>
+<path fill="black" d="M371 313Q420 292 471 292V523L421 488L371 537Z">
+</path>
+<path stroke-width="8" d="M109 411q73 -7 145 30">
+</path>
+<path stroke-width="8" d="M109 461q73 -7 145 30">
+</path>
+<path stroke-width="8" d="M109 511q73 -7 145 30">
+</path>
+<path stroke-width="8" d="M109 561q73 -7 145 30">
+</path>
+</g>
+</svg>

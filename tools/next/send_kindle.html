@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>发送到 Kindle</title>
+<style>
+*{box-sizing:border-box}body{color:#182e27;background:#f4f4ef;font:17px/1.6 system-ui;margin:0}
+main{max-width:32em;margin:3vh auto;background:white;padding:clamp(18px,5vw,36px);border-radius:14px}
+header,small,output{color:#455b50;font-size:15px;display:block}
+header{padding-bottom:12px;border-bottom:1px solid #ccd9ce}
+h1{font-size:26px;margin:22px 0 12px}p{margin:8px 0 16px}
+textarea,button{display:block;width:100%;font:inherit;background:#fafbf8;border-radius:10px;border:1px solid #95a99d;padding:12px}
+button{margin:14px 0;background:#20513e;color:white}button:disabled{opacity:.45}
+output{margin:9px 0}output.bad{color:#973a1f}[hidden]{display:none}
+</style>
+<main>
+<header>Kindle　/　临时接收</header>
+<h1 id="title">发送到 Kindle</h1>
+<section id="form">
+<p id="hint"></p>
+<button hidden id="locate">获取一次当前位置</button>
+<textarea id="draft" aria-label="要发送的内容" autocomplete="off" spellcheck="false" maxlength="512"></textarea>
+<output id="status" role="status"></output>
+<button id="send" disabled>发送到 Kindle 核对</button>
+</section>
+<small id="notice">仅用于可信家庭 Wi-Fi，明文传输。请勿填写敏感内容。三分钟内有效，在 Kindle 上确认后才保存。</small>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),draft=el("draft"),btn=el("send");
+const pair=location.hash.slice(1),geo=pair[0]==="p",key=pair.slice(1);
+history.replaceState(null,"",location.pathname);
+function message(t,bad=false){el("status").textContent=t;el("status").className=bad?"bad":""}
+function check(){
+ let data=draft.value.trim(),error="",tip="";
+ if(geo){
+  const vals=data.split(/[,，\s]+/);
+  if(vals.length!==2||!vals.every(n=>/^[+-]?\d{1,3}(?:\.\d+)?$/.test(n))||Math.abs(+vals[0])>90||Math.abs(+vals[1])>180)error="先填纬度，再填经度。南纬和西经带负号。";
+  else{data=vals.map(v=>(+v).toFixed(4)).join(",");tip="将发送 "+data+"，请核对位置和时区。"}
+ }else{
+  const rows=new Set();let dup=0;
+  for(const [i,line] of draft.value.split(/\r?\n/).entries()){
+   const t=line.replace(/[ \t　]/g,"").replace(/[０-９]/g,n=>String(n.charCodeAt(0)-65296));
+   if(!t)continue;
+   if(t.length>16||!/^[0-9\u4e00-\u9fff]+$/.test(t)){error="第 "+(i+1)+" 行请用 16 字以内的常用汉字或数字";break}
+   if(rows.has(t))dup++;rows.add(t);
+  }
+  if(rows.size>6)error="最多六项，请分批发送";
+  data=[...rows].join("\n");tip="共 "+rows.size+" 项"+(dup?"，已合并 "+dup+" 行重复内容":"");
+ }
+ message(error||tip,!!error&&!!draft.value);btn.disabled=!!error||!data;
+ return btn.disabled?"":data;
+}
+const valid=/^[np][0-9a-f]{32}$/.test(pair);
+if(!valid){
+ el("form").hidden=true;
+ el("title").textContent="已连到 Kindle，请重新扫码";
+ el("notice").textContent="链接缺少本次接收信息。请用手机相机重新扫码，在系统浏览器打开完整链接，不要刷新。";
+}
+else{
+ el("title").textContent=geo?"分享一个地点":"写待办";
+ el("hint").textContent=geo?"从手机地图复制十进制度坐标。只有点发送才会共享位置。":"每行一项，每项最多 16 字。日期在 Kindle 上选。";
+ draft.rows=geo?2:6;draft.placeholder=geo?"例如 35.6812, 139.7671":"下午3点取快递\n明早读书";
+ if(geo&&isSecureContext&&navigator.geolocation){
+  const loc=el("locate");loc.hidden=false;
+  loc.onclick=()=>{loc.disabled=true;navigator.geolocation.getCurrentPosition(pos=>{
+   draft.value=pos.coords.latitude.toFixed(4)+", "+pos.coords.longitude.toFixed(4);loc.disabled=false;check()
+  },()=>{loc.disabled=false;message("未获取位置，请粘贴坐标",true)},{timeout:10000})}
+ }
+ draft.oninput=check;check();
+ btn.onclick=async()=>{
+  const body=check();if(!body)return;
+  btn.disabled=true;draft.readOnly=true;
+  try{
+   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000);
+   let r;
+   try{r=await fetch(geo?"/place":"/notes",{method:"POST",body,headers:{"X-Session":key},cache:"no-store",signal:ctl.signal})}
+   finally{clearTimeout(timer)}
+   if(r.status===422){draft.readOnly=false;message("Kindle 无法识别，请修改后重试",true);return}
+   if(!r.ok)throw Error();
+   el("form").hidden=true;el("title").textContent="已发送，请在 Kindle 上核对";
+   el("notice").textContent="待确认的内容只保留在这次接收中。";draft.value="";
+  }catch{draft.readOnly=false;message("请查看 Kindle 是否已收到。若未收到，请复制内容后重新扫码。",true)}
+ };
+}
+</script></html>

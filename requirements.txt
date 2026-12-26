@@ -1,0 +1,6 @@
+fonttools==4.60.1
+Pillow==12.2.0
+pypinyin==0.55.0
+tzdata==2026.6
+playwright==1.57.0
+mobi==0.4.1

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>每日手记 · 离线写一句</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ebede8;color:#161916;font:clamp(15px,2.5vw,22px)/1.5 "Microsoft YaHei UI",sans-serif}
+main{background:white;max-width:880px;margin:3vh auto;padding:3% 4%}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:2px solid;padding-bottom:.6em}h1{margin:0;font-size:1.4em}
+small,#status{font-size:.76em;color:#4a514b}
+button{font:inherit;cursor:pointer;color:inherit;border:1.5px solid;background:white;border-radius:.38em;padding:.45em .63em;min-width:0}
+button:enabled:hover,button:focus-visible{outline:2px solid;outline-offset:1px}
+button:disabled{color:#919691;cursor:default}
+#save:enabled,#download:enabled{color:white;background:#161916;border-color:#161916}
+#text{display:block;font-size:1.38em;min-height:2.2em;padding:.45em 0 .1em;overflow-wrap:anywhere}
+#typing{font-family:monospace;letter-spacing:.06em;font-size:1.12em;min-height:1.5em;overflow-wrap:anywhere}
+#status{min-height:1.6em;margin:.6em 0}
+#choices,.row{display:grid;gap:.32em}.row{grid-template-columns:repeat(10,1fr);margin:.33em 0}
+#choices{grid-template-columns:repeat(5,1fr);min-height:3.5em;align-items:stretch;margin:.5em 0}
+#choices button{font-size:1.15em;padding:.16em .04em}#choices .long{font-size:.8em}
+#choices button:first-child{border-width:2px}
+#choices button:only-child{grid-column:span 5;font-size:1.15em}
+.row button{padding:.57em 0;font-family:Arial,sans-serif}.row .extra{font-family:inherit;font-size:.87em}
+.bar{border-bottom:1px solid #aaa;padding:.35em 0}#pager{white-space:nowrap;font-size:.8em}
+#pager button{font-size:1em;padding:.35em .6em}
+footer{margin:.6em 0}#save{flex:1}
+section{margin-top:1.3em;padding-top:.8em;border-top:2px solid}
+#list .bar span{overflow-wrap:anywhere;min-width:0}#list button{flex:none;font-size:.84em}
+#count{font-size:.8em;font-weight:400}#download{font-size:.85em}
+@media(max-width:500px){main{margin:0;padding:4% 3%}.row{gap:3px}.extra{grid-column:span 1}.row .extra{font-size:.82em}
+#choices{gap:4px}button{min-height:39px}.bar{gap:4px}}
+</style>
+<main>
+<header><h1>写一句</h1><small>每日手记 · 电脑试用</small></header>
+<output id="text" aria-live="polite"></output>
+<div class="bar"><span id="typing"></span><span id="pager"><button id="prev">上一页</button> <span id="pages"></span> <button id="next">下一页</button></span></div>
+<div id="choices"></div>
+<div id="keyboard"></div>
+<footer><button id="cancel">取消</button><button id="back">退格</button><button id="save">加入清单</button></footer>
+<div id="status" role="status"></div>
+<section>
+<header><strong>今日草稿　<span id="count"></span></strong><button id="download">导出文本</button></header>
+<div id="list"></div>
+<p><small>草稿只留在当前页面，关闭前可导出。不会写入 Kindle。</small></p>
+</section>
+</main>
+<script>
+"use strict";
+const lexicon=/*LEXICON*/;
+const byId=id=>document.getElementById(id);
+let spelling="",sentence="",page=0;
+const tasks=[],suggestions=["读书","散步","练字","喝水","取快递"];
+const group=()=>spelling?(Object.hasOwn(lexicon,spelling)?lexicon[spelling]:[]):suggestions;
+const pageCount=()=>Math.ceil(group().length/5);
+function button(title,action,style=""){
+ const b=document.createElement("button");
+ b.textContent=title;b.onclick=action;b.className=style;return b;
+}
+function redraw(message=""){
+ byId("text").textContent=sentence||"今天想做什么？";
+ byId("typing").textContent=spelling||"常用";
+ byId("pages").textContent=pageCount()?(page+1)+" / "+pageCount():"0 / 0";
+ byId("prev").disabled=page===0;
+ byId("next").disabled=page+1>=pageCount();
+ byId("choices").replaceChildren(...group().slice(page*5,page*5+5).map(word=>
+    button(word,()=>choose(word),word.length>2?"long":"")));
+ byId("back").disabled=byId("cancel").disabled=!sentence&&!spelling;
+ byId("save").disabled=!sentence||!!spelling||tasks.length>=6;
+ byId("download").disabled=!tasks.length;
+ byId("count").textContent=tasks.length+" / 6";
+ byId("status").textContent=message||(tasks.length>=6?"今天已满六项。":spelling?
+    (group().length?"点候选字或词组，空格选第一个。":"请继续拼写，或退格重试。"):
+    "输入拼音，如 mingzao、qukuaidi。用 V 代替 ü。");
+ byId("list").replaceChildren(...tasks.map((task,i)=>{
+   const row=document.createElement("div"),name=document.createElement("span");
+   row.className="bar";name.textContent=task;
+   row.append(name,button("移除",()=>{tasks.splice(i,1);redraw()}));return row;
+ }));
+}
+function choose(word){
+ if(!word)return;
+ if(sentence.length+word.length>16){redraw("每项最多 16 个字，请先退格。");return}
+ sentence+=word;spelling="";page=0;redraw();
+}
+function key(letter){
+ if(spelling.length>=16){redraw("先选择候选字，或退格重新输入。");return}
+ spelling+=letter;page=0;redraw();
+}
+for(const line of ["qwertyuiop","asdfghjkl","zxcvbnm"]){
+ const row=document.createElement("div");row.className="row";
+ for(const letter of line)row.append(button(letter.toUpperCase(),()=>key(letter)));
+ if(line.length===9)row.append(button("清除",()=>{spelling="";page=0;redraw()},"extra"));
+ if(line.length===7){
+   const space=button("选首项",()=>choose(group()[page*5]),"extra");
+   space.style.gridColumn="span 3";row.append(space);
+ }
+ byId("keyboard").append(row);
+}
+byId("back").onclick=()=>{
+ if(spelling)spelling=spelling.slice(0,-1);else sentence=sentence.slice(0,-1);
+ page=0;redraw();
+};
+byId("prev").onclick=()=>{page--;redraw()};
+byId("next").onclick=()=>{page++;redraw()};
+byId("cancel").onclick=()=>{spelling=sentence="";page=0;redraw("本条已取消。")};
+byId("save").onclick=()=>{
+ if(tasks.includes(sentence)){redraw("已有这项待办，请修改或取消。");return}
+ if(!sentence||spelling||tasks.length>=6)return;
+ tasks.push(sentence);sentence="";redraw("已加入草稿。");
+};
+byId("download").onclick=()=>{
+ const url=URL.createObjectURL(new Blob([tasks.join("\n")+"\n"],{type:"text/plain;charset=utf-8"}));
+ const a=document.createElement("a");a.download="tasks.txt";a.href=url;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+document.addEventListener("keydown",e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+ if(/^[a-z]$/i.test(e.key))key(e.key.toLowerCase());
+ else if(e.key===" "&&spelling)choose(group()[page*5]);
+ else if(e.key==="Enter"&&spelling)choose(group()[page*5]);
+ else if(e.key==="Backspace")byId("back").click();
+ else if(e.key==="Escape")byId("cancel").click();
+ else if(e.key==="ArrowRight")byId("next").click();
+ else if(e.key==="ArrowLeft")byId("prev").click();
+ else return;
+ e.preventDefault();
+});
+redraw();
+</script>
+</html>

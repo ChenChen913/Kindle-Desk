@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日手记 · 手机录入试用</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182e27;background:#f4f4ef;font:17px/1.65 "Microsoft YaHei UI",sans-serif}
+main{max-width:580px;margin:4vh auto;padding:clamp(16px,5vw,35px);background:white;border-radius:16px}
+header{border-bottom:1px solid #ccd9ce;padding-bottom:12px;font-size:15px;color:#43594f}
+h1{font-size:26px;line-height:1.4;margin:23px 0 10px}p{margin:10px 0 18px}small,#info{color:#455b50;font-size:15px}
+button,textarea{border:1px solid #95a99d;background:white;font:inherit;color:inherit;padding:12px;border-radius:9px;width:100%}
+button{margin:5px 0;cursor:pointer}button:disabled{opacity:.52;cursor:default}.primary{background:#20513e;color:white}
+textarea{resize:vertical;background:#fafbf8}img{display:block;margin:auto;width:auto;max-width:100%;image-rendering:pixelated}
+li{padding:9px 0;border-bottom:1px solid #dbe1dd;overflow-wrap:anywhere}
+[hidden]{display:none}#info{min-height:24px}
+#count{font-size:15px;color:#355c4b;margin:0 0 8px}
+#count.error{color:#98350e}textarea[aria-invalid="true"]{border-color:#98350e}
+@media(max-width:600px){main{margin:0 auto;border-radius:0}}
+</style>
+<main>
+<header>每日手记　/　手机录入试用</header>
+<h1 id="title">正在连接</h1>
+<section id="desktop" hidden>
+<div id="pair">
+<p id="hint">用同一家庭 Wi-Fi 下的手机扫码。一次只能发送一份草稿，请勿在公共网络使用。</p>
+<img id="qr" alt="本次录入二维码">
+</div>
+<div id="review" hidden>
+<ol id="rows"></ol>
+<p>请核对内容。导出后，按电脑导入步骤把文件复制到 Kindle 的 DeskClock 文件夹。</p>
+<button class="primary" id="accept">确认并导出 tasks.txt</button>
+</div>
+<button id="cancel">取消接收</button>
+</section>
+<section id="phone" hidden>
+<p>每行一项，最多六项。每项限 16 个常用汉字或数字。日期在 Kindle 上选。</p>
+<textarea id="draft" rows="6" aria-label="新待办" aria-describedby="count" autocomplete="off" spellcheck="false" placeholder="下午去图书馆&#10;晚上7点散步"></textarea>
+<p id="count" role="status"></p>
+<button class="primary" id="submit" disabled>发送给电脑核对</button>
+</section>
+<p role="status" id="info"></p>
+<small>仅供可信家庭网络试用，使用明文 HTTP。请勿填写敏感信息。不会直接改动 Kindle。</small>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const key=location.hash.slice(1),desk="__ROLE__"==="desktop";
+history.replaceState(null,"",location.pathname);
+let ended=false,waiting=false;
+const title=msg=>el("title").textContent=msg,info=msg=>el("info").textContent=msg;
+function finish(msg){
+ ended=true;el("desktop").hidden=el("phone").hidden=true;el("draft").value="";
+ el("rows").replaceChildren();el("qr").removeAttribute("src");title(msg);info("");
+}
+async function post(path,body=""){
+ const r=await fetch("/"+path,{method:"POST",headers:{"X-Session":key},body,cache:"no-store"});
+ if(!(r.ok||r.status===422||r.status===413))throw Error();
+ return r.json();
+}
+const unavailable=()=>finish("本次连接已结束，请重新发起");
+async function refresh(){
+ if(ended||waiting)return;
+ try{
+  const status=await post("status");
+  if(ended||waiting)return;
+  el("desktop").hidden=false;
+  info("本次连接还剩 "+status.seconds+" 秒");
+  if(status.tasks.length){
+   if(el("review").hidden){
+    title("核对手机发来的待办");el("pair").hidden=true;el("review").hidden=false;
+    el("qr").removeAttribute("src");
+    for(const t of status.tasks){const li=document.createElement("li");li.textContent=t;el("rows").append(li)}
+   }
+  }else if(!el("qr").hasAttribute("src")){
+   title(status.local?"本机演示":"扫码填写待办");
+   if(status.local)el("hint").textContent="仅限这台电脑测试，手机无法连接本机演示。";
+   el("qr").src="data:image/png;base64,"+status.qr;
+  }
+  setTimeout(refresh,1000);
+ }catch{if(!waiting)unavailable()}
+}
+el("cancel").onclick=async()=>{
+ waiting=true;
+ try{await post("cancel");finish("已取消，草稿未导出")}catch{unavailable()}
+};
+el("accept").onclick=async()=>{
+ waiting=true;el("accept").disabled=el("cancel").disabled=true;
+ try{
+  const result=await post("accept");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([result.tasks.join("\r\n")+"\r\n"],{type:"text/plain;charset=utf-8"}));
+  a.download="tasks.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  finish("已请求下载，请核对 tasks.txt");
+ }catch{unavailable()}
+};
+const allowed=new Set("__GLYPHS__");
+function preview(){
+ const draft=el("draft"), summary=el("count"), rows=new Set();
+ let error="",duplicates=0;
+ if(new TextEncoder().encode(draft.value).length>16384)error="文字太多，请分批填写";
+ else for(const [i,line] of draft.value.split(/\r\n?|\n/).entries()){
+  const row=line.replace(/[ \t　]/g,"").replace(/[０-９]/g,n=>String(n.charCodeAt(0)-65296));
+  if(!row)continue;
+  const chars=Array.from(row);
+  if(chars.length>16){error="第 "+(i+1)+" 行超出 "+(chars.length-16)+" 字，请缩短";break}
+  if(chars.some(c=>!allowed.has(c))){error="第 "+(i+1)+" 行有不支持的字，请用常用汉字或数字";break}
+  if(rows.has(row))duplicates++;
+  rows.add(row);
+  if(rows.size>6){error="第 "+(i+1)+" 行超出六项，请分批填写";break}
+ }
+ summary.textContent=error||("共 "+rows.size+" 项"+(duplicates?"，已合并 "+duplicates+" 行重复内容":""));
+ summary.classList.toggle("error",!!error);
+ draft.setAttribute("aria-invalid",String(!!error));
+ el("submit").disabled=waiting||!!error||!rows.size;
+ return !el("submit").disabled;
+}
+el("draft").oninput=()=>{info("");preview()};
+el("submit").onclick=async()=>{
+ if(!preview())return;
+ waiting=true;el("submit").disabled=true;el("draft").readOnly=true;
+ try{
+  const result=await post("submit",el("draft").value);
+  if(result.received)finish("已提交，请在电脑上核对");
+  else{waiting=false;el("draft").readOnly=false;info(result.message);preview()}
+ }catch{title("暂时无法提交");info("请保留文字，重新扫码后再试。")}
+};
+if(!key)unavailable();
+else if(desk)refresh();
+else{title("用手机写待办");el("phone").hidden=false;preview()}
+</script>
+</html>

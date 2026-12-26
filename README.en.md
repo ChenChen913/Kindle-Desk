@@ -6,6 +6,12 @@ I gave my white Kindle Paperwhite 3 five new tools, including a desk clock, a fo
 
 **Import and read books as usual.** After jailbreaking this PW3 and installing Kindle Desk, I tested importing books and opening them from the original library. The home screen, library and reading interface still look and work the way they did before.
 
+[**Download PW3 trial**](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v36-pw3.1) · [Install and recover](docs/install.md#english) · [Build the source](docs/build.md#english) · [Contribute a port](CONTRIBUTING.md#english)
+
+**All five v36 tools are open source.** The repository includes the native application, launch scripts, build and test tools, offline data, font subsets and illustrated guide source. Original code is under the [MIT License](LICENSE).
+
+> The trial requires a **PW3 Wi-Fi running 5.16.2.1.1 (409747 002)** with a working native script launcher. Back up first. Evidence comes from one device. Other models and firmware versions are untested. The package contains no system firmware, jailbreak or launcher.
+
 **daily-v36** · Kindle Paperwhite 3 (7th generation) · Firmware 5.16.2.1.1 · 1072 × 1448 E Ink display
 
 | Daily Tools · five entries | Clock, weather and daylight |
@@ -24,7 +30,7 @@ I gave my white Kindle Paperwhite 3 five new tools, including a desk clock, a fo
 
 ## Developer reference
 
-This is a record of one device with a working native launcher. It includes design notes, standalone examples and troubleshooting cases. The full application source, firmware and installation packages are not distributed here. The following references are in Chinese, with a machine-readable device profile.
+Start with [native code](native), [launchers](device), [tests](tests) and [build scripts](tools). The trial includes an illustrated Chinese guide at `PC/guide.html` that you can read offline on a computer. The notes below document one device, include standalone examples and explain the design and troubleshooting decisions.
 
 | Goal | Start here |
 |---|---|
@@ -90,10 +96,10 @@ A static ARM application uses C99, XCB and PlutoVG. The Kindle can operate indep
 
 Device logs from v35 confirmed five trending items, four highlights in one daily edition and two successful detail requests. In v36 the four upper tool cards keep only an icon and title. The guide illustrations have been updated. Both files were installed and checked by USB readback. Device logs for v36 confirm startup, five headlines, four daily highlights, handoff to the clock and normal exit. A hands-on visual review of v36 is pending.
 
-All eight README images and two additional news illustrations were rendered again with fixed sample data in v36. The desktop and emulated ARM builds produced identical files across 356 PNG pairs. Each build rendered 53 screen groups in all three orientations. The [image manifest](images/daily-v36/manifest.json) records dimensions and SHA-256 hashes. These images show application output, not photos of the panel.
+All eight README images and two additional news illustrations were rendered again with fixed sample data in v36. The desktop and emulated ARM builds produced identical files across 356 PNG pairs. Each build rendered 53 screen groups in all three orientations. The [image manifest](images/daily-v36/manifest.json) records dimensions and SHA-256 hashes. All images are simulated application output.
 
-The public repository can be used as a development reference today. An independently reproducible build, redistributable dependencies, a tested installer and recovery on a second PW3 are still required for a same-model trial. No other model has been validated.
+The public source built twice in separate working directories with matching trial ZIP hashes. All eleven payload files matched the project’s full v36 build. Nine matched the reference device backup. The clock and timer library covers on that device were older. Recovery was exercised in temporary directories. A second PW3 clean install and independent verification on another computer remain open. Other models are welcome through [community ports](CONTRIBUTING.md#english).
 
 ## License
 
-The original material in this repository is available under the [MIT License](LICENSE). AIHOT content, third-party articles, typefaces, trademarks and datasets remain subject to their own terms. The repository excludes live news feeds, personal library contents, private notes and device logs.
+The original material in this repository is available under the [MIT License](LICENSE). AIHOT content, third-party articles, typefaces, trademarks and datasets remain subject to their own terms. See [third-party notices](THIRD_PARTY.md). The repository excludes live news feeds, personal library contents, private notes and device logs.

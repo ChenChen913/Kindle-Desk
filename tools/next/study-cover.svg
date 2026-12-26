@@ -1,0 +1,20 @@
+<svg viewBox="0 0 600 810" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="日用工具">
+  <rect x="3" y="3" width="594" height="804" fill="#fff" stroke="#111" stroke-width="6"/>
+  <g fill="#111" font-family="Microsoft YaHei,sans-serif" font-weight="700">
+    <text x="53" y="226" font-size="105" letter-spacing="8">日用工具</text>
+    <g fill="none" stroke="#111" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="170" cy="384" r="65"/>
+      <path d="M170 344V384L202 404"/>
+      <circle cx="430" cy="390" r="59"/>
+      <path d="M411 305H449M430 305V329M430 390L461 360M480 344L491 332"/>
+      <rect x="109" y="505" width="122" height="134" rx="12"/>
+      <path d="M136 567L161 592 205 548"/>
+      <path d="M430 523Q395 503 358 509V627Q399 620 430 641Q463 620 502 627V509Q465 503 430 523V641"/>
+      <g stroke-width="8">
+        <rect x="131" y="685" width="92" height="67" rx="4"/>
+        <path d="M149 705H205M149 721H205M149 737H180"/>
+      </g>
+    </g>
+    <text x="260" y="743" font-size="60" letter-spacing="3">AI 资讯</text>
+  </g>
+</svg>
