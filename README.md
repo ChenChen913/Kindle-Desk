@@ -102,7 +102,7 @@ v38 五项工具的完整源码已开放。可从[原生程序](native)、[启�
 | 编译和测试 | [从源码构建](docs/build.md) · [验证记录](docs/verification.md) · [技术选型](docs/design.md) |
 | 适配其他设备 | [设备参数](docs/device.md) · [参数 JSON](docs/device.json) · [兼容性](docs/compatibility.md) · [贡献指南](CONTRIBUTING.md) |
 | 了解开发过程 | [最小程序与触摸测试](docs/development.md) · [开发复盘](docs/field-notes.md) · [给 AI 助手](AI_CONTEXT.md) |
-| 维护与排查 | [常见问题](docs/troubleshooting.md) · [存储估算](docs/storage.md) · [只读统计脚本](tools/storage_report.py) |
+| 维护与排查 | [常见问题](docs/troubleshooting.md) · [存储与版本找回](docs/storage.md) · [只读统计脚本](tools/storage_report.py) |
 
 <details>
 <summary>运行环境与开发工具</summary>

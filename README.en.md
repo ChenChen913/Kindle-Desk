@@ -102,7 +102,7 @@ All five v38 tools are open source. Start with the [native application](native),
 | Build and test | [Build instructions](docs/build.md#english) · [Verification](docs/verification.md) · [Design](docs/design.md) |
 | Port to another device | [Device profile](docs/device.md) · [JSON](docs/device.json) · [Compatibility](docs/compatibility.md) · [Contributing](CONTRIBUTING.md#english) |
 | Explore the implementation | [ARM probe and touch tests](docs/development.md) · [Field notes](docs/field-notes.md) · [AI context](AI_CONTEXT.md) |
-| Maintain an installation | [Troubleshooting](docs/troubleshooting.md) · [Storage](docs/storage.md) · [Read-only report](tools/storage_report.py) |
+| Maintain an installation | [Troubleshooting](docs/troubleshooting.md) · [Storage and archived builds](docs/storage.md#english) · [Read-only report](tools/storage_report.py) |
 
 <details>
 <summary>Development environment and porting notes</summary>

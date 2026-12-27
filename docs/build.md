@@ -154,6 +154,8 @@ Get-Content -LiteralPath "$zip.sha256"
 
 ## 维护与排错
 
+查找历史版本及核验下载件时，参阅[电脑端归档与版本找回](storage.md#电脑端归档与版本找回)。
+
 | 现象 | 优先检查 |
 |---|---|
 | 找不到 Zig、sh 或模拟器 | 在同一 PowerShell 中检查 `$env:ZIG` 和 `$env:CLOCK_CHECK_SH`。WSL 使用 Linux 版本的 QEMU。核对发行版名、工作目录挂载和执行权限 |
