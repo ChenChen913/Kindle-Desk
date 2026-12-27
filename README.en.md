@@ -6,24 +6,24 @@ I gave my white Kindle Paperwhite 3 five new tools, including a desk clock, a fo
 
 **Import and read books as usual.** After jailbreaking this PW3 and installing Kindle Desk, I tested importing books and opening them from the original library. The home screen, library and reading interface still look and work the way they did before.
 
-[**Download PW3 trial**](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v36-pw3.1) · [Install and recover](docs/install.md#english) · [Build the source](docs/build.md#english) · [Contribute a port](CONTRIBUTING.md#english)
+[**Download PW3 trial**](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v37-pw3.1) · [Install and recover](docs/install.md#english) · [Build the source](docs/build.md#english) · [Contribute a port](CONTRIBUTING.md#english)
 
-**All five v36 tools are open source.** The repository includes the native application, launch scripts, build and test tools, offline data, font subsets and illustrated guide source. Original code is under the [MIT License](LICENSE).
+**All five v37 tools are open source.** The repository includes the native application, launch scripts, build and test tools, offline data, font subsets and illustrated guide source. Original code is under the [MIT License](LICENSE).
 
 > The trial requires a **PW3 Wi-Fi running 5.16.2.1.1 (409747 002)** with a working native script launcher. Back up first. Evidence comes from one device. Other models and firmware versions are untested. The package contains no system firmware, jailbreak or launcher.
 
-**daily-v36** · Kindle Paperwhite 3 (7th generation) · Firmware 5.16.2.1.1 · 1072 × 1448 E Ink display
+**daily-v37** · Kindle Paperwhite 3 (7th generation) · Firmware 5.16.2.1.1 · 1072 × 1448 E Ink display
 
 | Daily Tools · five entries | Clock, weather and daylight |
 |:---:|:---:|
-| ![Landscape tool screen](images/daily-v36/study.png) | ![Clear skies on the calendar clock, with temperature, sunrise and sunset](images/daily-v36/weather-clock.png) |
+| ![Landscape tool screen](images/daily-v37/study.png) | ![Clear skies on the calendar clock, with temperature, sunrise and sunset](images/daily-v37/weather-clock.png) |
 
 ## The test device at a glance
 
 | Item | Observed or reported |
 |---|---|
 | Model | 2015 Kindle Paperwhite 3, Wi-Fi variant, seventh Kindle generation |
-| Time in use | Owner estimate of first use around 2017, roughly nine years by December 2026 |
+| Time in storage | About nine years, according to the owner |
 | Account | The owner had an Amazon account and the device was registered at the time of modification. No identifying details are published. |
 | Setup | Existing jailbreak via WinterBreak2, with a working library script launcher. The original system, home screen and library remain available. |
 | Five additions | Desk clock with weather, focus timer, daily notes with target dates, illustrated guide and AI news |
@@ -50,7 +50,7 @@ The project uses Zig 0.14.1 to build a static ARM EABI5 soft-float executable. T
 
 | Clock faces | Focus timer | Calendar |
 |:---:|:---:|:---:|
-| ![Clock faces](images/daily-v36/gallery.png) | ![Focus timer](images/daily-v36/focus-running.png) | ![Calendar](images/daily-v36/notes-month.png) |
+| ![Clock faces](images/daily-v37/gallery.png) | ![Focus timer](images/daily-v37/focus-running.png) | ![Calendar](images/daily-v37/notes-month.png) |
 
 ## Getting started
 
@@ -68,11 +68,21 @@ Open **日用工具** (Daily Tools) in the Kindle library. Use the upper-right c
 
 **Target dates.** A birthday keeps its calendar date. An event at a specific instant keeps its countdown while the displayed local time changes. The system clock stays unchanged.
 
+## Weather on the clock
+
+In the full calendar or analog view, enable rain and snow under Weather & Cities. A sailboat appears during a thunderstorm and a cabin sits among pines in the snow. The clock makes space above the weather row, especially in portrait. Clear skies, cached readings or switching off the scenes restore the original layout. The other seven faces stay unchanged.
+
+| Thunderstorm · landscape | Snow · portrait |
+|:---:|:---:|
+| ![Sailboat under lightning](images/daily-v37/weather-storm.png) | ![Snow on pines and a cabin](images/daily-v37/weather-snow-portrait.png) |
+
+Try the offline preview and tap the same condition again to vary the scene. Previewing leaves live readings alone. On the clock, the scene changes with fresh observations without continuous animation.
+
 ## AI news
 
 | Daily Tools · portrait | Trending now | Story detail |
 |:---:|:---:|:---:|
-| ![Icon and title only](images/daily-v36/study-portrait.png) | ![Five sample headlines](images/daily-v36/news-list.png) | ![Sample summary](images/daily-v36/news-detail.png) |
+| ![Icon and title only](images/daily-v37/study-portrait.png) | ![Five sample headlines](images/daily-v37/news-list.png) | ![Sample summary](images/daily-v37/news-detail.png) |
 
 1. Connect to Wi-Fi and choose **每日 AI 资讯**. The reader takes ranks 1–5 from [AIHOT](https://aihot.news/hot) in source order. Incomplete rankings produce a retry message.
 2. Tap a headline to fetch its summary. Page through long text or move between stories. The QR code is generated locally. Your phone connects directly to the linked website without opening a port on the Kindle.
@@ -96,9 +106,9 @@ A static ARM application uses C99, XCB and PlutoVG. The Kindle can operate indep
 
 Device logs from v35 confirmed five trending items, four highlights in one daily edition and two successful detail requests. In v36 the four upper tool cards keep only an icon and title. The guide illustrations have been updated. Both files were installed and checked by USB readback. Device logs for v36 confirm startup, five headlines, four daily highlights, handoff to the clock and normal exit. A hands-on visual review of v36 is pending.
 
-All eight README images and two additional news illustrations were rendered again with fixed sample data in v36. The desktop and emulated ARM builds produced identical files across 356 PNG pairs. Each build rendered 53 screen groups in all three orientations. The [image manifest](images/daily-v36/manifest.json) records dimensions and SHA-256 hashes. All images are simulated application output.
+All ten README images and two additional news illustrations were rendered again with fixed sample data in v37. The desktop and emulated ARM builds produced identical files across 356 PNG pairs. Each build rendered 53 screen groups in all three orientations. The [image manifest](images/daily-v37/manifest.json) records dimensions and SHA-256 hashes. All images are simulated application output.
 
-The public source built twice in separate working directories with matching trial ZIP hashes. All eleven payload files matched the project’s full v36 build. Nine matched the reference device backup. The clock and timer library covers on that device were older. Recovery was exercised in temporary directories. A second PW3 clean install and independent verification on another computer remain open. Other models are welcome through [community ports](CONTRIBUTING.md#english).
+The public source built twice in separate working directories with matching trial ZIP hashes. All eleven payload files matched the project’s full v37 build. The v37 program, text help and illustrated guide were installed on one PW3 and read back over USB. Nine files matched the full trial. Startup and the physical display still need review. The clock and timer library covers on that device were older. Recovery was exercised in temporary directories. A second PW3 clean install and independent verification on another computer remain open. Other models are welcome through [community ports](CONTRIBUTING.md#english).
 
 ## License
 

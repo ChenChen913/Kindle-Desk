@@ -1,4 +1,4 @@
-"""Build and read back only the audited daily-v36 PW3 trial files. No device operations."""
+"""Build and read back only the audited daily-v37 PW3 trial files. No device operations."""
 from hashlib import sha256
 from pathlib import Path
 import tempfile

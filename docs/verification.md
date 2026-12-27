@@ -12,8 +12,17 @@
 | daily-v34 | 一键接收、批量顺延、时区参考城市、目标预览与独立速查 |
 | daily-v35 | 日用工具新增第五个入口，提供五条热点、日报、摘要翻页和原文二维码。同步更新封面与《使用指南》 |
 | daily-v36 | 精简四个入口，同步原生指南插图。增加设备表、最小探针、坐标示例和日志排查方法 |
+| daily-v37 | 日历和指针完整模式在雨雪时自动留白，更新演示与两种指南 |
 
-## 公开试用包 daily-v36-pw3.1
+## 公开试用包 daily-v37-pw3.1
+
+- 在同一台 Windows 电脑用两个目录构建，第二次从 Git 暂存文件树导出。两次试用 ZIP 逐字节相同。11 件载荷与本地全量包逐件一致。安装演练覆盖错误型号、固件、空间不足、冲突、损坏、中断、回退、重装和模拟个人数据保留。
+- Windows 和 WSL Linux 各通过 27 项单元测试。只读存储另有 3 项，Windows 跳过 1 项符号链接测试，Linux 全部通过。
+- x86_64 与 ARM/QEMU 各绘制 2,637 次，53 类界面 × 三个方向，356 对 PNG 相同。10,592 行历表与基线一致。公开的 12 张图使用固定样例。MOBI、HTML 目录与图文指南八章 47 节已核，横竖屏各三档字号。
+- 机主的 PW3 从 v36 更新程序、速查、图文指南三件，并保留对应的旧版副本。USB 回读与公开试用包 11 件中有 9 件相同，沿用旧时钟与计时封面。其余原有文件校验一致。
+- 待机主断开 USB 后验证启动、重复点选天气、切回晴天、横竖屏文字与残影、返回原生阅读。此前的联网与退出记录仍按原版本列出。尚未在另一台设备全新安装。
+
+## 历史试用包 daily-v36-pw3.1
 
 本次检验使用同一台开发电脑的两个独立目录，其中一个直接从 Git 待发布文件树导出。依赖按固定版本获取并复查 SHA-256，使用 CPython 3.13、Zig 0.14.1、WSL Ubuntu、QEMU ARM 与 Edge。构建不读取设备配置或原书。两次生成的试用 ZIP 逐字节一致。尚待另一位开发者和另一台设备独立复测。
 
@@ -59,11 +68,11 @@
 
 [开发复盘](field-notes.md) · [正式发布评估](release.md) · [无账号及跨设备核对](compatibility.md)
 
-### 核对 README 图片
+## 核对 v37 README 图片
 
-本轮重新生成全部画面，从同版本电脑与 ARM 结果一致的文件中挑出 10 张。中英文 README 使用其中相同的 8 张，另 2 张在资讯页。页面未变化时，重新渲染得到相同的字节是预期结果。示例时间用于测试，不代表构建日期。截图来自应用渲染，不能代替实屏照片。
+本轮重新生成全部画面，从同版本电脑与 ARM 结果一致的文件中挑出 12 张。中英文 README 使用其中相同的 10 张，另 2 张在资讯页。页面未变化时，重新渲染得到相同的字节是预期结果。示例时间用于测试，不代表构建日期。截图来自应用渲染，不能代替实屏照片。
 
-在下载的仓库根目录运行以下 Python 3 示例，可离线核对 [图片清单](../images/daily-v36/manifest.json)和文件是否相符。
+在下载的仓库根目录运行以下 Python 3 示例，可离线核对 [图片清单](../images/daily-v37/manifest.json)和文件是否相符。
 
 ```python
 from pathlib import Path
@@ -71,7 +80,7 @@ from hashlib import sha256
 import json
 import struct
 
-folder = Path("images/daily-v36")
+folder = Path("images/daily-v37")
 gallery = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
 assert gallery["version"] == folder.name
 names = set()
@@ -82,8 +91,8 @@ for image in gallery["images"]:
     data = path.read_bytes()
     assert sha256(data).hexdigest() == image["sha256"]
     assert struct.unpack(">II", data[16:24]) == (image["width"], image["height"])
-assert names == set(folder.glob("*.png")) and len(names) == 10
-print("10 images OK")
+assert names == set(folder.glob("*.png")) and len(names) == 12
+print("12 images OK")
 ```
 
 ## daily-v35 验证记录

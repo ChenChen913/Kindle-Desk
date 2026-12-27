@@ -51,17 +51,23 @@ def simulate():
         (BUILD / "calendar.tsv").write_bytes(calendar)
         for name in host[1]:
             shutil.copyfile(root / "host/build" / name, BUILD / name)
+        if os.environ.get("CLOCK_KEEP_PROOFS") == "1":
+            for arch in ("host", "arm"):
+                proof = BUILD / ("proof-" + arch)
+                proof.mkdir(exist_ok=True)
+                for name in host[1]:
+                    shutil.copyfile(root / arch / "build" / name, proof / name)
         print(f"{len(host[0])} screen/orientation pairs, {sum(host[0].values())} draws per target")
         print(f"{len(host[1])} equal PNG pairs, 10592 calendar rows")
-        pictures = ROOT / "images/daily-v36"
+        pictures = ROOT / "images/daily-v37"
         records = json.loads((pictures / "manifest.json").read_text("utf8"))["images"]
-        if len(records) != 10 or {Path(i["path"]).name for i in records} != {p.name for p in pictures.glob("*.png")}:
+        if len(records) != 12 or {Path(i["path"]).name for i in records} != {p.name for p in pictures.glob("*.png")}:
             raise ValueError("Missing or unlisted public figures")
         for record in records:
             entry = pictures / Path(record["path"]).name
             if hashlib.sha256(entry.read_bytes()).hexdigest() != host[1][record["render"]]:
                 raise ValueError("Review public figure " + entry.name)
-        print("Verified all ten figures and the audited calendar")
+        print("Verified all twelve figures and the audited calendar")
 
 
 if __name__ == "__main__":

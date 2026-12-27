@@ -2,6 +2,12 @@
 #define DESK_DAILY_FACE_H
 #include "daily_model.h"
 
+/* v37 ships the landscape. Only the offline before/after proof needs
+ * the old corner marks, without changing the on-device settings format. */
+#if !defined(CLOCK_WEATHER_V36) && !defined(CLOCK_WEATHER_ART)
+#define CLOCK_WEATHER_ART 1
+#endif
+
 static double fit_em(const wchar_t *text,double em,double width)
 {
     double measured=label_width(text,em);
@@ -81,6 +87,11 @@ static void dial(Obj c,double x,double y,double r,const struct tm *t)
     cairo_restore(c); ink(c,0);
 }
 
+#ifdef CLOCK_WEATHER_ART
+/* Share the predicate with the artwork. A cached or clear sky must never
+ * leave an empty landscape slot. Keep the bottom strip at its usual height. */
+static int weather_band(int wide);
+#endif
 static int live_strip(Obj c,int w,int h,double y,double rule);
 static void strip(Obj c,int w,int h,const Calendar *cal)
 {
@@ -117,6 +128,11 @@ static void clock_face(Obj c,Point sz,const struct tm *t)
         minimal_face(c,sz,t);
         return;
     }
+#ifdef CLOCK_WEATHER_ART
+    int scenic=weather_band(wide)!=0;
+#else
+    const int scenic=0;
+#endif
     int hour=shown_hour(t->tm_hour);
     const wchar_t *ampm=period(t->tm_hour);
     Calendar cal=calendar_for(t);
@@ -124,23 +140,29 @@ static void clock_face(Obj c,Point sz,const struct tm *t)
     swprintf(head,48,L"%ls   %ls%ls%ls",cal.date,cal.week,choice.twelve?L"   ":L"",ampm);
     if (choice.face==CALENDAR) {
         double sy=choice.font==2?1:wide?(choice.font==1?1:1.035):(choice.font==1?1.17:1.235);
-        digits(c,choice.font,hour,t->tm_min,w*.5,h*(full?.418:.428),w*(full?.927:.947),sy);
-        label(c,head,w*.5,h*(full?.125:.817),choice.twelve?(wide?66:53):wide?72:60);
-        if (full) label(c,cal.lunar,w*.5,h*(wide?.697:.674),fit_em(cal.lunar,wide?56:49,w*.92));
+        double date_y=scenic?(wide?.106:.122):full?.125:.817;
+        double clock_y=scenic?(wide?.394:.383):full?.418:.428;
+        double lunar_y=scenic?(wide?.662:.609):wide?.697:.674;
+        digits(c,choice.font,hour,t->tm_min,w*.5,h*clock_y,w*(full?.927:.947),sy);
+        label(c,head,w*.5,h*date_y,choice.twelve?(wide?66:53):wide?72:60);
+        if (full) label(c,cal.lunar,w*.5,h*lunar_y,fit_em(cal.lunar,wide?56:49,w*.92));
     } else if (wide) {
-        dial(c,w*.302,h*(full?.398:.5),h*(full?.326:.376),t);
+        dial(c,w*.302,h*(scenic?.374:full?.398:.5),h*(scenic?.316:full?.326:.376),t);
         double x=w*.762;
-        digits(c,0,hour,t->tm_min,x,h*(full?.213:.34),w*.332,1);
-        label(c,cal.date,x,h*(full?.407:.569),58);
+        double shift=scenic?h*.018:0;
+        digits(c,0,hour,t->tm_min,x,h*(full?.213:.34)-shift,w*.332,1);
+        label(c,cal.date,x,h*(full?.407:.569)-shift,58);
         wchar_t week[16];
         swprintf(week,16,L"%ls%ls%ls",cal.week,choice.twelve?L"   ":L"",ampm);
-        label(c,week,x,h*(full?.5:.682),45);
-        if (full) label(c,cal.lunar,x,h*.632,fit_em(cal.lunar,34,w*.42));
+        label(c,week,x,h*(full?.5:.682)-shift,45);
+        if (full) label(c,cal.lunar,x,h*.632-shift,fit_em(cal.lunar,34,w*.42));
     } else {
-        dial(c,w*.5,h*(full?.288:.383),w*(full?.338:.418),t);
-        digits(c,0,hour,t->tm_min,w*.5,h*(full?.605:.776),w*.349,1);
-        label(c,head,w*.5,h*(full?.689:.897),49);
-        if (full) label(c,cal.lunar,w*.5,h*.747,fit_em(cal.lunar,44,w*.91));
+        /* Reclaim the extra weather space from the dial, keeping the
+         * auxiliary time, date and lunar text at their original sizes. */
+        dial(c,w*.5,h*(scenic?.255:full?.288:.383),w*(scenic?.295:full?.338:.418),t);
+        digits(c,0,hour,t->tm_min,w*.5,h*(scenic?.543:full?.605:.776),w*.349,1);
+        label(c,head,w*.5,h*(scenic?.630:full?.689:.897),49);
+        if (full) label(c,cal.lunar,w*.5,h*(scenic?.687:.747),fit_em(cal.lunar,44,w*.91));
     }
     if (full) strip(c,w,h,&cal);
 }

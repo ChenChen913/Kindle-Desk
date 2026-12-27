@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "Kindle Desk",
-  "release": "daily-v36",
-  "documented_on": "2026-12-26",
+  "release": "daily-v37",
+  "documented_on": "2026-12-27",
   "scope": "one owner-identified device with a working native launcher",
   "device": {
     "model": "Kindle Paperwhite 3",
@@ -72,7 +72,9 @@
   ],
   "validation": {
     "device_news_fetch": "daily-v36",
-    "installed_and_read_back": "daily-v36",
+    "installed_and_read_back": "daily-v37",
+    "device_startup_v37": "pending",
+    "device_weather_visual_review_v37": "pending",
     "device_visual_review_v36": "pending",
     "simulated_screens_compared": 356,
     "other_models": "untested",
@@ -95,12 +97,12 @@
   },
   "owner_context": {
     "approximate_first_use_year": 2017,
-    "approximate_years_in_use_as_of_dec_2026": 9,
+    "approximate_years_idle_before_conversion": 9,
     "amazon_account_at_modification": true,
     "device_registered_at_modification": true
   },
   "public_release": {
-    "tag": "daily-v36-pw3.1",
+    "tag": "daily-v37-pw3.1",
     "type": "prerelease",
     "full_application_source": true,
     "install": "manual-first-install",

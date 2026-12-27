@@ -58,6 +58,15 @@ static WeatherRow weather_row(int w,int wide,int icons,const wchar_t *main,const
         left+(before+a/2)*scale,em*scale,left+(width-b/2)*scale,small*scale};
 }
 
+#ifdef CLOCK_WEATHER_ART
+static int weather_band(int wide)
+{
+    if (!weather_full() || !choice.scene || !active_place || !wx.enabled ||
+        wx.view!=SHOW_CURRENT || !landscape_kind(weather_kind(wx.data.code))) return 0;
+    return wide?76:choice.face==HANDS?94:120;
+}
+#endif
+
 /* Replace only the daylight duration. Keep the clock and both sun times. */
 static int live_strip(Obj c,int w,int h,double y,double rule)
 {
@@ -66,8 +75,15 @@ static int live_strip(Obj c,int w,int h,double y,double rule)
     weather_lines(main,detail,1);
     int wide=w>h,kind=weather_kind(wx.data.code);
     double middle=wide?y:(rule+y)*.5;
+#ifdef CLOCK_WEATHER_ART
+    double band=weather_band(wide);
+    if (band)
+        weather_landscape(c,kind,(Box){w*.062,rule-band,w*.876,band},
+                          (unsigned)(wx.data.observed/900)%WEATHER_PHASES);
+#else
     if (choice.scene && wx.view==SHOW_CURRENT)
         weather_edges(c,kind,(Box){0,0,w,h});
+#endif
     WeatherRow row=weather_row(w,wide,choice.icons,main,detail);
     if (choice.icons) weather_symbol(c,kind,row.icon_x,middle,row.icon_size);
     label(c,main,row.main_x,middle,row.main_em);

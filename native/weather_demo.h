@@ -72,6 +72,9 @@ static void weather_symbol(Obj c,int kind,double x,double y,double size)
     cairo_restore(c);
 }
 
+#ifdef CLOCK_WEATHER_ART
+#include "weather_landscape.h"
+#else
 /* Fixed edge marks leave the central 66% entirely clear. */
 /* One stamp for the sampler and the live face. Leave the center clear even
  * on the portrait calendar. The observation, never the sampler, drives it. */
@@ -118,6 +121,8 @@ static void weather_edges(Obj c,int kind,Box b)
     }
 }
 
+#endif
+
 static Box weather_box(Point s,int item)
 {
     double gap=12,w=(s.x*.896-7*gap)/8;
@@ -132,7 +137,15 @@ static void weather_demo(Obj c,Point s)
     header(c,s,L"天气预览");
     int wide=s.x>s.y;
     double center=s.x*.5,mid=s.y*.34;
+#ifdef CLOCK_WEATHER_ART
+    if (choice.scene && landscape_kind(sample_weather)) {
+        double band=wide?76:120;
+        mid=s.y*(wide?.315:.302);
+        weather_landscape(c,sample_weather,(Box){s.x*.052,s.y*.52-band,s.x*.896,band},sample_phase);
+    }
+#else
     if (choice.scene) weather_edges(c,sample_weather,(Box){s.x*.05,s.y*.267,s.x*.9,s.y*.15});
+#endif
     double time_w=wide?s.x*.346:s.x*.425;
     if (choice.icons) weather_symbol(c,sample_weather,center-time_w*.52,mid,wide?154:143);
     numerals(c,choice.font,10,28,center+(choice.icons?time_w*.18:0),mid,time_w,1,!choice.no_colon);
@@ -152,7 +165,12 @@ static int weather_input(Point s,Point p)
 {
     for (int i=0;i<CONDITIONS+2;i++) {
         if (!inside_box(p,weather_box(s,i))) continue;
-        if (i<CONDITIONS) { sample_weather=i; return 1; }
+        if (i<CONDITIONS) {
+#ifdef CLOCK_WEATHER_ART
+            sample_phase=i==sample_weather?(sample_phase+1)%WEATHER_PHASES:0;
+#endif
+            sample_weather=i; return 1;
+        }
         if (i==CONDITIONS) choice.icons=!choice.icons;
         else choice.scene=!choice.scene;
         save_settings();

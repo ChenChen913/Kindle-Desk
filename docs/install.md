@@ -1,20 +1,24 @@
 # Kindle Desk · PW3 限定试用
 
-[下载指定版本](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v36-pw3.1) · [构建](https://github.com/ChenChen913/Kindle-Desk/blob/daily-v36-pw3.1/docs/build.md) · [反馈](https://github.com/ChenChen913/Kindle-Desk/issues) · [English](#english)
+[下载指定版本](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v37-pw3.1) · [构建](https://github.com/ChenChen913/Kindle-Desk/blob/daily-v37-pw3.1/docs/build.md) · [反馈](https://github.com/ChenChen913/Kindle-Desk/issues) · [English](#english)
 
 **先核对设备。** 仅面向 Kindle Paperwhite 3 Wi-Fi 版，固件 **5.16.2.1.1**，构建 **409747 002**，已有可从图书馆执行脚本、运行原生程序的环境。四项都要确认。只有一台样机的使用记录，尚无第二台同型号从零安装的报告。其他型号、其他版本、已有旧安装或无法确认环境时请停在电脑端。欢迎贡献适配。
 
 这次发布的是手工复制的应用试用包。原生主页、图书馆和阅读器保留。机主已验证这台样机可以照常导书阅读。没有附带越狱工具、启动器或系统固件。不能把 ZIP 放到根目录当作系统更新。应用本身不会识别机型，其他机型请勿试装。
 
+### 已有 v36 的用户
+
+请保留最新整机用户区备份、原程序、速查和指南。此全量包的检查器会拒绝同名文件，切勿通过删除旧目录来绕过检查。本次在维护样机上单独核对并更换了 `DeskClock/clock-preview`、`DeskClock/help-v1.dat`、`documents/使用指南.mobi`。这三件需配套回退。保留原配置、手记、书籍、所有 `.sdr` 和启动入口。尚无通用自动升级工具。
+
 ## 一　先在电脑检查
 
-1. 从上面的版本页下载 `Kindle-Desk-daily-v36-pw3.1.zip` 和同名 `.zip.sha256`。GitHub 自动生成的两个 Source code 下载项给开发者使用。
+1. 从上面的版本页下载 `Kindle-Desk-daily-v37-pw3.1.zip` 和同名 `.zip.sha256`。GitHub 自动生成的两个 Source code 下载项给开发者使用。
 2. PowerShell 执行下列命令。核对输出的 64 位散列值与校验文件首列以及发布页一致。失败即停止，重新下载。解压到电脑上的新目录，确认路径和中文书名正常。
 3. 可先在浏览器打开 `PC/guide.html` 阅读离线指南，`PC/usb-notes.html` 用于编写待办。两者都留在电脑。指南里的城市、新闻、二维码及文字都来自模拟场景。请在运行中的设备上生成实际分享码。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Kindle-Desk-daily-v36-pw3.1.zip'
-Get-Content -LiteralPath '.\Kindle-Desk-daily-v36-pw3.1.zip.sha256'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Kindle-Desk-daily-v37-pw3.1.zip'
+Get-Content -LiteralPath '.\Kindle-Desk-daily-v37-pw3.1.zip.sha256'
 ```
 
 解压后的根目录有 `START-HERE.md`、`preflight.py`、`SHA256SUMS.txt`、授权文件、`PC` 和 `Kindle`。命令行检查为可选操作，需 Python 3.10 或更高版本，无第三方依赖。在解压目录运行 `python -B preflight.py` 检查全部 11 个待复制文件。压缩包中的 `SHA256SUMS.txt` 另列出含电脑端资料在内的文件散列。
@@ -53,9 +57,11 @@ python -B preflight.py --root "$usb" --model PW3-WiFi --firmware 5.16.2.1.1 --bu
 
 ## English
 
+Existing v36 installation? Keep a current backup and stop before copying. This first-install trial refuses conflicts. The program, text help and illustrated guide are a matched set for rollback. Keep your scripts, settings, notes, books and reading progress.
+
 **Trial only.** Requires a Wi-Fi Paperwhite 3, firmware **5.16.2.1.1**, build **409747 002**, and an existing library script launcher and native runtime. Only one reference device has been used. There is no second-device clean-install result. The program has no hardware lock. Stop if anything differs or an earlier installation exists. No firmware, jailbreak or launcher is included.
 
-1. Get `Kindle-Desk-daily-v36-pw3.1.zip` and its SHA-256 file from the linked release. Compare the ZIP hash with the release page, extract on your computer and keep `PC/` there. Optional `python -B preflight.py` checks the eleven files. The two PowerShell checks above use the USB root you specify and the model you confirm. They perform no writes or hardware identification.
+1. Get `Kindle-Desk-daily-v37-pw3.1.zip` and its SHA-256 file from the linked release. Compare the ZIP hash with the release page, extract on your computer and keep `PC/` there. Optional `python -B preflight.py` checks the eleven files. The two PowerShell checks above use the USB root you specify and the model you confirm. They perform no writes or hardware identification.
 2. Close tools and back up all user storage including books, notes and reading sidecars. Verify the backup. Reserve 64 MiB beyond the payload. Stop on a conflicting folder, book, sidecar or script. Copy the new `Kindle/DeskClock` folder to the USB root and the five files in `Kindle/documents` into the existing documents folder individually. Never replace that folder. Verify the eleven files with `--after` before safely ejecting.
 3. Test the launcher, rotation, exit, sleep, guide and original reading offline first. Weather and news contact external providers. Use phone transfer only on a trusted LAN with non-sensitive data over plain HTTP.
 4. On interruption, do not start an incomplete install. For recovery or removal back up the current state, then move only verified additions to a separate PC folder. Save the entire new DeskClock folder, including any notes. Keep existing books and all reading sidecars. Restore only damaged items from a verified backup. Check reading again. Never overwrite newer personal data. Share only redacted results.

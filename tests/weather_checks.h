@@ -196,6 +196,9 @@ static int check_weather_ui(int r,struct tm t)
     CHECK(render_test(&evening,r==1?"weather-clear-text":NULL));
     choice.icons=1;
     wx.data=sample;
+    /* Dedicated public layout fixtures. Only the local test model changes. */
+    wx.data.code=r==0?75:95;
+    wx.data.temp=r==0?-30:81;
     CHECK(!check_solar_region(s,&t));
     CHECK(render_test(&t,r==0?"weather-clock-portrait":r==1?"weather-clock":NULL));
     /* Same minute and same freshness: the next observation replaces the motif. */
