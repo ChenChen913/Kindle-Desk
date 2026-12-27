@@ -16,7 +16,7 @@
 
 雪天用一枚六枝雪花标识，表盘与离线预览共用。新安装或尚未保存点缀设置时默认开启雨雪点缀，保留旧版保存的开关。联网天气仍默认关闭。图文指南 3.7 和文字速查同步更新。
 
-一台样机从 v37 更新了程序、速查和指南，三件 USB 回读一致。v38 运行与实屏待核验。旧版可查 [v37](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v37-pw3.1) 和 [v36](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v36-pw3.1)。请保留个人备份，首次安装包不负责覆盖旧版。
+一台样机从 v37 更新了程序、速查和指南，三件 USB 回读一致。机主已打开 v38 并认可显示效果。[验证记录](verification.md)只覆盖这一台样机，第二台设备全新安装、不同光照下的灰阶和长期残影仍待验证。旧版可查 [v37](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v37-pw3.1) 和 [v36](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v36-pw3.1)。请保留个人备份，首次安装包不负责覆盖旧版。
 
 ## 发布范围
 

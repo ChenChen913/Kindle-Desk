@@ -1,64 +1,97 @@
-# Kindle Desk
+<h1 align="center">Kindle Desk</h1>
 
-I turned a Kindle that sat unused for about nine years into an E Ink desk clock. I can still exit to the original library and read a book.
+<p align="center">
+  <img src="images/readme-v38/badges.svg" alt="v38 trial · PW3 Wi-Fi · MIT for original code">
+</p>
 
-[Download and install](#download-and-install) · [Usage](docs/usage.md) · [Development](#development) · [简体中文](README.md)
+<p align="center">After about nine years on the shelf, my Kindle now doubles as a desk clock.</p>
 
-![Calendar clock in clear weather and the five Daily Tools shortcuts](images/readme-v38/overview.webp)
+<p align="center">
+  <img src="images/readme-v38/morning.svg" alt="Illustration of a white Kindle on a desk at sunrise, with a plant, books and coffee">
+</p>
 
-## Download and install
+<p align="center">
+  <a href="#the-kindle-i-used">Device</a> ·
+  <a href="#five-daily-tools">Tools</a> ·
+  <a href="#download-and-install">Install</a> ·
+  <a href="#development">Code</a> ·
+  <a href="README.md">简体中文</a>
+</p>
 
-The v38 trial is for **Paperwhite 3 Wi-Fi** running firmware 5.16.2.1.1 (409747 002) with a working native script launcher. Back up first. Do not install this build on other models or firmware versions.
+## The Kindle I used
 
-[Installation and recovery](docs/install.md#english) · [Trial ZIP and checksums](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v38-pw3.1) · [Known limits](docs/release.md)
+| Item | Reference device |
+| :--- | :--- |
+| Model | White **Kindle Paperwhite 3 (PW3) Wi-Fi**, 2015 model |
+| Generation | Third Paperwhite, seventh Kindle generation |
+| Screen | 6-inch E Ink touchscreen, 300 ppi, 16 gray levels and a built-in front light |
+| Display | Measured at 1072 × 1448 px in portrait. The app uses a 1448 × 1072 canvas in both landscape orientations. |
+| Body | 169 × 117 × 9.1 mm, about 215&nbsp;g |
+| Storage | 4 GB nominal. This unit exposes a 3.04 GiB FAT32 volume over USB. |
+| I/O | Wi-Fi 802.11 b/g/n and USB 2.0 Micro-B |
+| Firmware | **5.16.2.1.1**, build `409747 002` |
+| Setup | Registered and jailbroken, with an existing script launcher in the original library |
+| App | **daily-v38**. Open 日用工具 (Daily Tools) in the library. Rotate or exit from the top right. The interface is in Chinese. |
 
-To preview the interface on a computer, open `PC/guide.html` in the extracted package. The trial contains no firmware, jailbreak or launcher.
+**Reading still works.** After installing the tools, I tested importing books and opening them from the original library. The home screen, library and reading interface kept their familiar layout.
+
+See [page 47 of the product guide](https://d1ergij2b6wmg5.cloudfront.net/EC/Kindle_User_Guide_EN-US.pdf#page=47) for the published physical, display, storage and connectivity specifications. [Device measurements](docs/device.md) · [Registration and other models](docs/compatibility.md)
 
 ## Five daily tools
 
-Open **日用工具** (Daily Tools) in the Kindle library. Use the upper-right controls to rotate the display or exit. The interface is in Chinese.
+![Calendar clock in clear weather and all five shortcuts](images/readme-v38/overview.webp)
 
-After jailbreaking this PW3 and installing Kindle Desk, I tested importing books and opening them from the original library. The home screen, library and reading interface still look and work the way they did before.
+- **Desk clock** · Pick one of nine faces, four numeral styles and a 12- or 24-hour clock. Check the date, weather, daylight or time abroad.
+- **Focus timer** · Count up, set a countdown or start a Pomodoro with adjustable breaks.
+- **Daily notes** · Write tasks with offline Pinyin, import them via USB or send them from a phone. Move unfinished items and track target dates.
+- **Illustrated guide** · Read eight chapters with 47 topics in the original Kindle reader.
+- **AI news** · Read five trending AIHOT stories, a daily edition and summaries. Scan to open sources.
 
-| Entry | How to use it |
-|---|---|
-| 桌面时钟 · Clock | Tap the face to choose from nine designs, four numeral styles, 12/24-hour time, front light, night mode and orientation. Calendar views include lunar dates and solar terms. |
-| 专注计时 · Focus | Count up, count down or run a Pomodoro session. Set work time and short and long breaks independently. |
-| 每日手记 · Notes | Choose a date and write tasks with offline Pinyin, import a USB list or receive a list from a phone. Review duplicates before saving. Carry unfinished items into the next day. |
-| 图文指南 · Guide | Open 使用指南 in the native reader. The illustrated book has eight chapters and 47 topics. It also opens directly from the library. |
-| 每日 AI 资讯 · AI news | Read the top five trending stories, browse the daily edition and scan a QR code for a source article. |
+![Clock faces, Pomodoro timer and notes calendar](images/readme-v38/tools.webp)
 
-![Nine clock faces, a Pomodoro session and the notes calendar](images/readme-v38/tools.webp)
+[Usage in Chinese](docs/usage.md) · [Full-size screenshots](images/daily-v38) · [Image sources](docs/verification.md#核对-v38-readme-图片)
 
-[Full-size screens](images/daily-v38) · [Image verification](docs/verification.md#核对-v38-readme-图片)
+## Download and install
 
-## Clock, weather and travel
+Just looking around? Extract the trial on a computer and open `PC/guide.html`. No Kindle connection is needed.
 
-Select the full calendar or analog view. A sailboat appears during a thunderstorm and a cabin sits among pines in the snow. The clock makes space above the weather row, especially in portrait. Clear skies, cached readings or switching off the scenes restore the original layout. The other seven faces stay unchanged.
+> **PW3 Wi-Fi trial only**
+>
+> Only one Paperwhite 3 upgrade has been observed. Back up books, progress and settings first. Check for **5.16.2.1.1 (409747 002)** and a working native script launcher. Do not install on other devices or firmware.
 
-![Sailboat under lightning in landscape and a snowy forest with a snowflake icon in portrait](images/readme-v38/weather.webp)
+[Installation and recovery](docs/install.md#english) · [v38 trial and checksums](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v38-pw3.1) · [Known limits](docs/release.md)
 
-A single six-armed snowflake appears beside the temperature when it snows. The icon and the landscape have separate switches under Weather & Cities. New installations enable rain and snow scenes by default. Upgrades respect saved preferences. Online weather remains opt-in.
+The manual trial is intended for a first installation. It includes no firmware, jailbreak or launcher. Read the recovery notes before touching an existing installation.
 
-Try the offline preview and tap the same condition again to vary the scene. Previewing leaves live readings alone. On the clock, the scene changes with fresh observations without continuous animation.
+## Everyday use
 
-**Travel.** The offline catalogue covers 613 cities in 72 countries and regions. Search by Pinyin, initials or English. For another location, enter coordinates and choose a city in the same time zone. Review the local time, daylight estimate and target date before switching. Optional IP-based location is off by default and may reflect your network exit point.
+**Desk clock** · Rain and snow appear on the full calendar and analog faces. Clear weather, cached readings or switching off scenes restore the regular layout.
 
-**Target dates.** A birthday keeps its calendar date. An event at a specific instant keeps its countdown while the displayed local time changes. The system clock stays unchanged.
+![Thunderstorm in landscape and snow in portrait](images/readme-v38/weather.webp)
 
-## AI news
+<details>
+<summary>How do weather previews, travel and target dates work?</summary>
 
-1. Connect to Wi-Fi and choose **每日 AI 资讯**. The reader takes ranks 1–5 from [AIHOT](https://aihot.news/hot) in source order. Incomplete rankings produce a retry message.
-2. Tap a headline to fetch its summary. Page through long text or move between stories. The QR code is generated locally. Your phone connects directly to the linked website without opening a port on the Kindle.
-3. Tap **列表** to return. **AI 日报** opens a separate edition published at 08:00 Beijing time. The reader shows its actual issue date. Tap **工具** to go back.
+Tap the same condition twice in offline preview to change the scene. Previews leave real readings intact. Fresh installations enable scenes by default. Upgrades keep preferences. Icons have a separate switch. Online weather remains opt-in.
 
-![Portrait menu, five sample headlines and the summary of a story](images/readme-v38/news.webp)
+Look up 613 cities across 72 countries and regions offline. IP location is off by default. Birthdays can keep a calendar date. Flights can keep an exact instant across time zones. The app leaves the system clock unchanged.
 
-Live news requires internet access. Personal, noncommercial use of the public API is free. No API key, GitHub account or personal LLM tokens are required. The reader displays existing material without sending it to a language model. Data and battery use still apply. External publishers may require a subscription. See [API access](https://aihot.news/agent?tab=api), [terms](https://aihot.news/terms) and [privacy](https://aihot.news/privacy). [News and caching](docs/ai-news.md)
+</details>
 
-## Offline use and privacy
+**AI news** · Connect to Wi-Fi for [AIHOT trends](https://aihot.news/hot) and daily editions. Tap a title to read the summary or scan the QR code on a phone.
 
-Clocks, calendar tables, location presets, daylight estimates, target dates, timers, notes and the guide work offline. USB import needs only a cable. Phone transfer requires a trusted local network and uses plain HTTP. Avoid sensitive text. Temporary inbound access is opt-in for that session. Weather updates, online city search, IP location and fresh news need internet access. The application never changes airplane mode.
+![Portrait shortcuts, five sample stories and a summary](images/readme-v38/news.webp)
+
+<details>
+<summary>How often does news update? Do I need my own model key?</summary>
+
+The reader shows the top five in source order. Retry if an item is missing. The daily edition is published at 08:00 Beijing time. QR codes are created locally and open on the phone. No inbound access to the reader is required.
+
+No personal model key is needed. Network and battery use still apply. Publishers may require a subscription. [News and caching](docs/ai-news.md) · [API access](https://aihot.news/agent?tab=api) · [Terms](https://aihot.news/terms) · [Privacy](https://aihot.news/privacy)
+
+</details>
+
+**Offline use and privacy** · The clock, timer, notes and guide work offline. Weather updates, online city search and fresh news need internet access. Phone transfers use plain HTTP. Allow temporary access only on a trusted network and avoid sensitive data. USB import is also available.
 
 ## Development
 
@@ -72,17 +105,9 @@ All five v38 tools are open source. Start with the [native application](native),
 | Maintain an installation | [Troubleshooting](docs/troubleshooting.md) · [Storage](docs/storage.md) · [Read-only report](tools/storage_report.py) |
 
 <details>
-<summary>Reference device and porting considerations</summary>
+<summary>Development environment and porting notes</summary>
 
-| Item | Observed or reported |
-|---|---|
-| Model | 2015 Kindle Paperwhite 3, Wi-Fi variant, seventh Kindle generation |
-| Time in storage | About nine years, according to the owner |
-| Account | The owner had an Amazon account and the device was registered at the time of modification. No identifying details are published. |
-| Setup | Existing jailbreak via WinterBreak2, with a working library script launcher. The original system, home screen and library remain available. |
-| Five additions | Desk clock with weather, focus timer, daily notes with target dates, illustrated guide and AI news |
-
-The reference device is a 2015 Paperwhite 3, firmware 5.16.2.1.1, build 409747 002. The [product specifications](https://d1ergij2b6wmg5.cloudfront.net/EC/Kindle_User_Guide_EN-US.pdf#page=47) list a 6-inch 300 ppi display with 16 gray levels. The actual X11 application sees 1072 × 1448 pixels, 8-bit StaticGray. Landscape uses a 1448 × 1072 logical canvas with inverse touch mapping. The FAT32 USB volume on this unit is approximately 3.04 GiB.
+The owner had installed WinterBreak2 on this unit. The native X11 application sees an 8-bit StaticGray window. The app transforms drawing and touch coordinates together when rotating, leaving the system reader orientation unchanged.
 
 The project uses Zig 0.14.1 to build a static ARM EABI5 soft-float executable. The emulator CPU setting does not establish the hardware CPU model. Other devices and firmware versions need a fresh check.
 
@@ -104,7 +129,7 @@ A static ARM application uses C99, XCB and PlutoVG. The Kindle can operate indep
 <details>
 <summary>Image sources and verification</summary>
 
-The [four previews](images/readme-v38/manifest.json) show ten screens. The news guide uses two more. All [twelve originals](images/daily-v38/manifest.json) use fixed sample data from daily-v38. Desktop and emulated ARM runs produced identical files across 356 PNG pairs, covering 53 screen groups in all three orientations.
+The desk illustration and status badges are original SVG artwork. The [four previews](images/readme-v38/manifest.json) show ten screens. The news guide uses two more. All [twelve originals](images/daily-v38/manifest.json) use fixed sample data from daily-v38. Desktop and emulated ARM runs produced identical files across 356 PNG pairs, covering 53 screen groups in all three orientations.
 
 Device logs from v35 confirmed five trending items, four highlights in one daily edition and two successful detail requests. In v36 the four upper tool cards keep only an icon and title. The guide illustrations have been updated. Both files were installed and checked by USB readback. Device logs for v36 confirm startup, five headlines, four daily highlights, handoff to the clock and normal exit.
 

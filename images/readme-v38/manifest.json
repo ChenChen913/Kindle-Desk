@@ -47,5 +47,21 @@
       "bytes": 27442,
       "sha256": "ec08e9d60d1d7d218f0ba7d0b602f20ae0ba49a49a813d9fb49252a3c87f318a"
     }
+  ],
+  "artwork": [
+    {
+      "path": "images/readme-v38/badges.svg",
+      "width": 265,
+      "height": 26,
+      "bytes": 657,
+      "sha256": "4ad9565a6a4cc86992818745a3015294ebb9784fc9d3db476af8344fed88dabf"
+    },
+    {
+      "path": "images/readme-v38/morning.svg",
+      "width": 960,
+      "height": 300,
+      "bytes": 5922,
+      "sha256": "4c1b0409781c542f48dde41e22c2b21a11d8a30866a6f2bf73aa7f624bffe41c"
+    }
   ]
 }

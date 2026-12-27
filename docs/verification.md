@@ -79,17 +79,21 @@
 
 ## 核对 v38 README 图片
 
-中英文 README 各引用相同的四张 WebP 预览，合计 81,158 字节。首图为晴天桌钟和工具页，大小 17,200 字节。想看清小字，可按[预览清单](../images/readme-v38/manifest.json)中的 `sources` 找到[原始 PNG](../images/daily-v38)。
+中英文 README 共用[同一份图片清单](../images/readme-v38/manifest.json)。每页引用 6 个文件，合计 87,737 字节。页首的 3 枚状态标签合成一张 SVG（657 字节），晨光插画为另一张 SVG（5,922 字节）。这两张为原创示意图，均保存在仓库内。插画中的时间和天气仅用于装饰。
+
+四张 WebP 界面预览共 81,158 字节，其中晴天桌钟和工具页占 17,200 字节。想看清小字，可按[预览清单](../images/readme-v38/manifest.json)中的 `sources` 找到[原始 PNG](../images/daily-v38)。
 
 十张原图合计 1,412,122 字节，另两张用于[资讯说明](ai-news.md)。十二张原图均经电脑与模拟 ARM 逐张比对。图片为固定示例数据的模拟画面，时间仅用于测试。预览经过缩小和有损压缩，像素比对请用原图。
 
-在下载的仓库根目录运行以下 Python 3 示例，可离线核对[原图清单](../images/daily-v38/manifest.json)、预览文件和两个 README 的图片引用。
+在下载的仓库根目录运行以下 Python 3 示例，可离线核对[原图清单](../images/daily-v38/manifest.json)、页首插图、预览文件和两个 README 的图片引用。
 
 ```python
 from pathlib import Path
 from hashlib import sha256
 import json
 import struct
+import re
+import xml.etree.ElementTree as ET
 
 folder = Path("images/daily-v38")
 gallery = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
@@ -103,11 +107,23 @@ for image in gallery["images"]:
     assert sha256(data).hexdigest() == image["sha256"]
     assert struct.unpack(">II", data[16:24]) == (image["width"], image["height"])
 assert names == set(folder.glob("*.png")) and len(names) == 12
-import re
 
 folder = Path("images/readme-v38")
 preview = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
 assert preview["version"] == gallery["version"]
+art = []
+for record in preview["artwork"]:
+    path = Path(record["path"])
+    assert path.parent == folder and path.suffix == ".svg"
+    data = path.read_bytes()
+    assert len(data) == record["bytes"] and sha256(data).hexdigest() == record["sha256"]
+    svg = ET.fromstring(data)
+    assert svg.tag == "{http://www.w3.org/2000/svg}svg"
+    assert all(int(svg.get(k)) == record[k] for k in ("width", "height"))
+    art.append(path.as_posix())
+assert art == [(folder / f"{name}.svg").as_posix() for name in ("badges", "morning")]
+assert set(map(Path, art)) == set(folder.glob("*.svg"))
+
 links, sources = [], []
 for record in preview["previews"]:
     path = Path(record["path"])
@@ -121,8 +137,9 @@ assert set(map(Path, links)) == set(folder.glob("*.webp"))
 assert len(sources) == len(set(sources)) == 10 and set(sources) <= names
 for filename in ("README.md", "README.en.md"):
     md = Path(filename).read_text(encoding="utf-8")
+    assert re.findall(r'<img src="([^"]+)"', md) == art
     assert re.findall(r"!\[[^]]*\]\(([^)]+)\)", md) == links
-print("12 originals and 4 previews OK")
+print("12 originals, 2 SVGs and 4 previews OK")
 ```
 
 ## daily-v35 验证记录
