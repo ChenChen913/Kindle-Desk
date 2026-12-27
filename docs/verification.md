@@ -21,7 +21,7 @@
 - 53 类界面 × 三方向，两个架构各绘制 2,640 次。356 对 PNG 一致，346 张与 v37 相同，10 张涉及雪花或点缀开关。12 张公开图和 10,592 行历表均核对通过。
 - 测试覆盖首次默认、DC1 缺少字段、DC2 至 DC4 关闭值保留、点缀开关及重新读取。Windows 与 WSL Linux 各通过 27 项单测。存储测试另 3 项，Windows 跳过符号链接一项，Linux 全过。
 - 8 章 47 节指南、目录、返回路径、插图和封面通过检查。第 3.7 节换成雪天预览，竖屏与横屏各检验三档字号。
-- 一台 PW3 从 v37 升级了程序、文字速查和指南，USB 回读与公开包一致。仍沿用时钟与计时两张旧封面。v38 的实机启动、图标灰阶与残影仍待观察。
+- 一台 PW3 从 v37 升级了程序、文字速查和指南，USB 回读与公开包一致。仍沿用时钟与计时两张旧封面。机主已打开 v38 并认可屏幕效果，尚未单独评估不同光照下的灰阶和长期残影。
 
 ## 历史试用包 daily-v37-pw3.1
 
@@ -79,9 +79,11 @@
 
 ## 核对 v38 README 图片
 
-本轮重新生成全部画面，从同版本电脑与 ARM 结果一致的文件中挑出 12 张。中英文 README 使用其中相同的 10 张，另 2 张在资讯页。页面未变化时，重新渲染得到相同的字节是预期结果。示例时间用于测试，不代表构建日期。截图来自应用渲染，不能代替实屏照片。
+中英文 README 各引用相同的四张 WebP 预览，合计 81,158 字节。首图为晴天桌钟和工具页，大小 17,200 字节。想看清小字，可按[预览清单](../images/readme-v38/manifest.json)中的 `sources` 找到[原始 PNG](../images/daily-v38)。
 
-在下载的仓库根目录运行以下 Python 3 示例，可离线核对 [图片清单](../images/daily-v38/manifest.json)和文件是否相符。
+十张原图合计 1,412,122 字节，另两张用于[资讯说明](ai-news.md)。十二张原图均经电脑与模拟 ARM 逐张比对。图片为固定示例数据的模拟画面，时间仅用于测试。预览经过缩小和有损压缩，像素比对请用原图。
+
+在下载的仓库根目录运行以下 Python 3 示例，可离线核对[原图清单](../images/daily-v38/manifest.json)、预览文件和两个 README 的图片引用。
 
 ```python
 from pathlib import Path
@@ -101,7 +103,26 @@ for image in gallery["images"]:
     assert sha256(data).hexdigest() == image["sha256"]
     assert struct.unpack(">II", data[16:24]) == (image["width"], image["height"])
 assert names == set(folder.glob("*.png")) and len(names) == 12
-print("12 images OK")
+import re
+
+folder = Path("images/readme-v38")
+preview = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+assert preview["version"] == gallery["version"]
+links, sources = [], []
+for record in preview["previews"]:
+    path = Path(record["path"])
+    assert path.parent == folder and path.suffix == ".webp"
+    data = path.read_bytes()
+    assert len(data) == record["bytes"] and sha256(data).hexdigest() == record["sha256"]
+    links.append(path.as_posix())
+    sources.extend(map(Path, record["sources"]))
+assert len(links) == len(set(links)) == 4
+assert set(map(Path, links)) == set(folder.glob("*.webp"))
+assert len(sources) == len(set(sources)) == 10 and set(sources) <= names
+for filename in ("README.md", "README.en.md"):
+    md = Path(filename).read_text(encoding="utf-8")
+    assert re.findall(r"!\[[^]]*\]\(([^)]+)\)", md) == links
+print("12 originals and 4 previews OK")
 ```
 
 ## daily-v35 验证记录

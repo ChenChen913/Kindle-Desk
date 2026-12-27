@@ -1,0 +1,51 @@
+{
+  "version": "daily-v38",
+  "previews": [
+    {
+      "path": "images/readme-v38/overview.webp",
+      "sources": [
+        "images/daily-v38/weather-clock.png",
+        "images/daily-v38/study.png"
+      ],
+      "width": 1024,
+      "height": 395,
+      "bytes": 17200,
+      "sha256": "04e4c42a54e745edb1e34af6eb801b41c4ee463820db925b3e075e3bb92d1287"
+    },
+    {
+      "path": "images/readme-v38/tools.webp",
+      "sources": [
+        "images/daily-v38/gallery.png",
+        "images/daily-v38/focus-running.png",
+        "images/daily-v38/notes-month.png"
+      ],
+      "width": 1024,
+      "height": 271,
+      "bytes": 15464,
+      "sha256": "7042328788f97d3ae80035116ad7fbe3cb7f6f5bb1dffb1f713abb0fae9eafdd"
+    },
+    {
+      "path": "images/readme-v38/weather.webp",
+      "sources": [
+        "images/daily-v38/weather-storm.png",
+        "images/daily-v38/weather-snow-portrait.png"
+      ],
+      "width": 1024,
+      "height": 500,
+      "bytes": 21052,
+      "sha256": "3192baa90a3c7adcd99a8d817f7e241d57f0832daf7b891655e7a87ac4a01d38"
+    },
+    {
+      "path": "images/readme-v38/news.webp",
+      "sources": [
+        "images/daily-v38/study-portrait.png",
+        "images/daily-v38/news-list.png",
+        "images/daily-v38/news-detail.png"
+      ],
+      "width": 1024,
+      "height": 465,
+      "bytes": 27442,
+      "sha256": "ec08e9d60d1d7d218f0ba7d0b602f20ae0ba49a49a813d9fb49252a3c87f318a"
+    }
+  ]
+}
