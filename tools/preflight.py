@@ -1,4 +1,4 @@
-"""Read-only checks for the daily-v37 PW3 Wi-Fi trial. Python 3.10+, standard library."""
+"""Read-only checks for the daily-v38 PW3 Wi-Fi trial. Python 3.10+, standard library."""
 import argparse
 from hashlib import sha256
 import os
@@ -6,13 +6,13 @@ from pathlib import Path
 import shutil
 import stat
 
-TAG = "daily-v37-pw3.1"
+TAG = "daily-v38-pw3.1"
 TARGET = ("PW3-WiFi", "5.16.2.1.1", "409747 002")
 # Release lock. Never regenerate this list automatically from a user's device.
 HASHES = {
-    "DeskClock/clock-preview": "47c7a2f01213ab4ede06b21407ebe9b9887bd944ab208809520bbacd0f3eafa7",
+    "DeskClock/clock-preview": "888dde2d811caee4c9e46401224039f4227143014cef9d64083c754b8f7cb15d",
     "DeskClock/clock.png": "cf0dc69f3cc822ee1116108e09ebefb0acef34afe1b99dd1db08a00efffcefea",
-    "DeskClock/help-v1.dat": "18d9645a25a7b221901c3ca3f99d9628e00f29932dda6391d5c03a2d9fbbb349",
+    "DeskClock/help-v1.dat": "ceb3a5404eb6d8d23330668cd9bc7a2a83dfba322347b9b23fd0e558c580c867",
     "DeskClock/notes.png": "ffbfbf83899d7d588b9c89a5265a31bae8d44b91ee04c0b4f31432b6e025a769",
     "DeskClock/study.png": "80453a902fdcdd89bd6b6f232444028158049f2470009973c587d0cd8a4616ba",
     "DeskClock/timer.png": "30e04981295610a704abdd9839220980d7b7500efe7cc7123025f7e5eac03050",
@@ -20,7 +20,7 @@ HASHES = {
     "documents/DeskClock.sh": "608fa2549dab8a5894623a357b081750a9ddaad98c1cd967bfdd421273106ea4",
     "documents/DeskStudy.sh": "3699f512cff9cb3d8d12829f653809d1edfe8491fe56e2321195a2444d8719b1",
     "documents/DeskTimer.sh": "5f4330203a2622eddbe9da53ba38f000d147f225332a4aaf265113ef983bc2bd",
-    "documents/使用指南.mobi": "f9cff9f7f4e957a0f0de429f086622e0661bc4e27f9e20eb7fcc2795b2c38adb",
+    "documents/使用指南.mobi": "2403e81d4c8b58ec610036f046c224f7ed380364d959eea8294bc78051d8b6bc",
 }
 MARGIN = 64 * 1024 * 1024  # Conservative trial policy, including room for indexing and recovery.
 

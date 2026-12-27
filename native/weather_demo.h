@@ -19,6 +19,23 @@ static void sunshine(Obj c,double x,double y,double r)
     cairo_restore(c);
 }
 
+#ifdef CLOCK_WEATHER_ART
+/* One open crystal. At 62 px the stem is four pixels wide and the hub
+ * retains a clear centre. Draw in the active ink for day and night. */
+static void snow_symbol(Obj c)
+{
+    cairo_save(c);
+    plutovg_canvas_set_line_cap(c,PLUTOVG_LINE_CAP_ROUND);
+    for (int i=0;i<6;i++) {
+        line(c,0,-12,10.3923,-6,6);
+        line(c,0,-12,0,-43,6.6);
+        line(c,0,-25,11,-35,6);
+        line(c,0,-25,-11,-35,6);
+        cairo_rotate(c,pi/3);
+    }
+    cairo_restore(c);
+}
+#else
 static void snowflake(Obj c,double x,double y,double r)
 {
     cairo_save(c);
@@ -34,12 +51,17 @@ static void snowflake(Obj c,double x,double y,double r)
     cairo_restore(c);
 }
 
+#endif
+
 static void weather_symbol(Obj c,int kind,double x,double y,double size)
 {
     cairo_save(c);
     cairo_translate(c,x,y);
     cairo_scale(c,size/100,size/100);
     if (kind==CLEAR) sunshine(c,0,0,40);
+#ifdef CLOCK_WEATHER_ART
+    else if (kind==SNOW) snow_symbol(c);
+#endif
     else if (kind==FOG) {
         line(c,-30,-25,34,-25,5);
         line(c,-43,-8,20,-8,5);
@@ -61,8 +83,10 @@ static void weather_symbol(Obj c,int kind,double x,double y,double size)
                 double a=20*(k-(n-1)*.5)+4;
                 line(c,a,24,a-7,kind==RAIN?39:47,5);
             }
+#ifndef CLOCK_WEATHER_ART
         } else if (kind==SNOW) {
             snowflake(c,-15,34,11.5); snowflake(c,15,34,11.5);
+#endif
         } else if (kind==THUNDER) {
             cairo_move_to(c,4,21); cairo_line_to(c,-8,36); cairo_line_to(c,6,36);
             cairo_line_to(c,-4,50);

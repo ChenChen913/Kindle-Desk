@@ -6,17 +6,17 @@
 
 **照常导书，照常读书。** 我在这台 PW3 上亲自试过，越狱并装上日用工具后，仍能像以前一样导入书籍、从原生图书馆打开阅读。主页、图书馆和阅读界面都保留了原来的样式。
 
-[**下载 PW3 限定试用包**](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v37-pw3.1)　·　[安装与恢复](docs/install.md)　·　[从源码构建](docs/build.md)　·　[贡献其他机型适配](CONTRIBUTING.md)
+[**下载 PW3 限定试用包**](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v38-pw3.1)　·　[安装与恢复](docs/install.md)　·　[从源码构建](docs/build.md)　·　[贡献其他机型适配](CONTRIBUTING.md)
 
-**五项应用的完整 v37 源码已开放。** 包含原生程序、启动入口、构建工具、测试、字体子集、离线数据及指南源文件。原创部分采用 [MIT 许可](LICENSE)。
+**五项应用的完整 v38 源码已开放。** 包含原生程序、启动入口、构建工具、测试、字体子集、离线数据及指南源文件。原创部分采用 [MIT 许可](LICENSE)。
 
 > 试用包仅面向已有原生脚本运行环境的 **PW3 Wi-Fi，5.16.2.1.1（409747 002）**。先备份并核对机型。仅一台样机有使用记录，其他机型和固件请勿直接安装。未附系统固件、越狱工具和启动器。[验证范围与已知限制](docs/release.md)
 
-**daily-v37**　·　PW3 / Kindle 第七代　·　固件 **5.16.2.1.1**　·　原生应用环境已就绪
+**daily-v38**　·　PW3 / Kindle 第七代　·　固件 **5.16.2.1.1**　·　原生应用环境已就绪
 
 | 日用工具 · 五个入口 | 日历表盘 · 天气与日照 |
 |:---:|:---:|
-| ![横屏工具页，四张卡片只显示图标与名称，底部为每日 AI 资讯](images/daily-v37/study.png) | ![晴天日历表盘，显示日期、农历、气温和日出日落](images/daily-v37/weather-clock.png) |
+| ![横屏工具页，四张卡片只显示图标与名称，底部为每日 AI 资讯](images/daily-v38/study.png) | ![晴天日历表盘，显示日期、农历、气温和日出日落](images/daily-v38/weather-clock.png) |
 
 ## 五个入口，各自解决一个问题
 
@@ -32,8 +32,8 @@
 
 | 用途 | 从这里开始 |
 |---|---|
-| 我第一次使用这套工具 | [试用包与校验文件](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v37-pw3.1) · [只读核查、手工安装和恢复](docs/install.md) |
-| 我想复现 v37，或给其他型号做适配 | [源码目录和测试命令](docs/build.md) · [贡献指南](CONTRIBUTING.md) · [发布进度](docs/release.md) |
+| 我第一次使用这套工具 | [试用包与校验文件](https://github.com/ChenChen913/Kindle-Desk/releases/tag/daily-v38-pw3.1) · [只读核查、手工安装和恢复](docs/install.md) |
+| 我想复现 v38，或给其他型号做适配 | [源码目录和测试命令](docs/build.md) · [贡献指南](CONTRIBUTING.md) · [发布进度](docs/release.md) |
 | 我有另一台 Kindle，想知道能借鉴多少 | [对照机型、固件、屏幕与运行环境](docs/device.md) · [JSON 参数](docs/device.json) |
 | 我的设备没注册、固件不同或使用国产墨水屏 | [按运行环境选路线，了解屏幕与交互的限制](docs/compatibility.md) |
 | 我想复盘从网页原型到五个入口的过程 | [七步开发流程、十个实际问题、交接模板](docs/field-notes.md) |
@@ -68,7 +68,7 @@
 
 | 九款表盘 | 专注计时 | 月历与目标日 |
 |:---:|:---:|:---:|
-| ![表盘选择](images/daily-v37/gallery.png) | ![番茄钟](images/daily-v37/focus-running.png) | ![月历](images/daily-v37/notes-month.png) |
+| ![表盘选择](images/daily-v38/gallery.png) | ![番茄钟](images/daily-v38/focus-running.png) | ![月历](images/daily-v38/notes-month.png) |
 
 ## 日常使用的取舍
 
@@ -92,11 +92,13 @@
 
 ## 天气变了，表盘也换景
 
-日历或指针表盘选完整模式，打开「天气与城市 → 雨雪点缀」。雷雨时，小帆船驶过湖面。下雪时，林间亮出一间小屋。竖屏为山水单独留出一行，转晴、切到缓存或关掉点缀就恢复原排版。其余七款表盘不变。
+**下雪时，气温旁会出现一枚六枝雪花。** 在「天气与城市」里，图标和雨雪点缀可以分别开关。新安装默认开启点缀，升级保留已保存的设置。联网天气仍需自行开启。
+
+日历或指针选完整模式。雷雨时，湖面有一艘小帆船。下雪时，松林间露出小屋。竖屏为山水单独留出一行，转晴、切到缓存或关掉点缀就恢复原排版。其余七款表盘不变。
 
 | 雷雨 · 横屏 | 落雪 · 竖屏 |
 |:---:|:---:|
-| ![横屏雷雨，闪电和帆船](images/daily-v37/weather-storm.png) | ![竖屏雪天，山间松林和小屋](images/daily-v37/weather-snow-portrait.png) |
+| ![横屏雷雨，闪电和帆船](images/daily-v38/weather-storm.png) | ![竖屏雪天，气温旁的六枝雪花与山间松林](images/daily-v38/weather-snow-portrait.png) |
 
 不用等下雨。点「离线效果预览」，再点同一种雨雪就能换一幅图。预览不会修改天气记录。正常看钟时，风景只随新的天气观测变化，不会连续刷屏。
 
@@ -104,7 +106,7 @@
 
 | 日用工具 · 竖屏 | 当前热点 | 点标题读摘要 |
 |:---:|:---:|:---:|
-| ![四个入口只保留图标和名称](images/daily-v37/study-portrait.png) | ![五条模拟热点](images/daily-v37/news-list.png) | ![模拟详情和原文入口](images/daily-v37/news-detail.png) |
+| ![四个入口只保留图标和名称](images/daily-v38/study-portrait.png) | ![五条模拟热点](images/daily-v38/news-list.png) | ![模拟详情和原文入口](images/daily-v38/news-detail.png) |
 
 1. 连接 Wi-Fi，打开「日用工具 → 每日 AI 资讯」。首屏取 [AIHOT 热点榜](https://aihot.news/hot)第 1～5 名，按原榜顺序展示。缺名次会提示重试。
 2. 点标题读取事件综述。长文可翻页，读完可切换上一篇或下一篇。「原文二维码」由本机生成，手机直接访问外部网站，无需开启手记的临时放行。
@@ -123,11 +125,12 @@
 
 ## 截图与验证范围
 
-这页的十张图和[资讯说明](docs/ai-news.md)中的两张图来自 **daily-v37 本次 PC 与 ARM 模拟运行**，逐张核对了文件内容。图中日期、城市、清单和新闻为固定测试样例。点击图片可看原尺寸。[查看 12 张图的版本、尺寸和 SHA-256](images/daily-v37/manifest.json)
+这页的十张图和[资讯说明](docs/ai-news.md)中的两张图来自 **daily-v38 本次 PC 与 ARM 模拟运行**，逐张核对了文件内容。图中日期、城市、清单和新闻为固定测试样例。点击图片可看原尺寸。[查看 12 张图的版本、尺寸和 SHA-256](images/daily-v38/manifest.json)
 
 - **v35 真机记录**确认取得五条热点、四条日报重点和两次单篇详情，最后正常退出。
 - **v36 记录**精简四个工具入口，更新《使用指南》配图。电脑和 ARM 各 356 张画面一致，主程序与指南已装机回读。真机记录已确认五条热点、四条日报、转到时钟及正常退出。
-- **v37 装机**已核对主程序、文字速查和图文指南的 USB 回读。两种横屏和竖屏均已模拟，设备实际启动、雨雪效果和残影仍待目视验证。
+- **v37 运行**已有样机启动记录。机主检查后提出雪天识别和开关默认值两处改进。
+- **v38 装机**已核对主程序、文字速查和图文指南的 USB 回读。两种横屏和竖屏均已模拟，设备实际启动、雨雪效果和残影仍待目视验证。
 - [版本与验证](docs/verification.md)列出 53 类界面在竖屏与左右横屏的模拟结果，并区分 USB 回读和真机目视。升级与回退都保留最新手记和阅读记录。
 
 ## 许可与来源

@@ -1,4 +1,4 @@
-"""Build and test daily-v37 from a clean public checkout on Windows. See docs/build.md."""
+"""Build and test daily-v38 from a clean public checkout on Windows. See docs/build.md."""
 import os
 from pathlib import Path
 import subprocess

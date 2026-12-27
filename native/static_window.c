@@ -463,7 +463,7 @@ static int run_loop(void)
 int main(int argc,char **argv)
 {
 #ifdef CLOCK_DAILY
-    const char marker[]="native=daily-v37\n";
+    const char marker[]="native=daily-v38\n";
 #else
     (void)argc; (void)argv;
     const char marker[]="native=static-v2\n";

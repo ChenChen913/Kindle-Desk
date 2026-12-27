@@ -26,10 +26,10 @@ static int check_display_settings(void)
     CHECK(!unlink(V3_PREFS) || errno==ENOENT);
     CHECK(!unlink(V2_PREFS) || errno==ENOENT);
     CHECK(!unlink(OLD_PREFS) || errno==ENOENT);
-    CHECK(load_settings(&old)==0);
+    CHECK(load_settings(&old)==0 && choice.scene && choice.icons);
     CHECK(put_pref(OLD_PREFS,"DC1 1010\n"));
     CHECK(load_settings(&old)==1 && old.face==CALENDAR && old.font==1 && old.rotation==CW90);
-    CHECK(!old.twelve && !old.night && !old.no_colon && old.icons && !old.scene);
+    CHECK(!old.twelve && !old.night && !old.no_colon && old.icons && old.scene);
     choice=old;
     choice.twelve=1; choice.night=AUTO_NIGHT;
     for (int hour=0;hour<24;hour++) {
@@ -44,15 +44,16 @@ static int check_display_settings(void)
           old.face==FLAPS && old.night==AUTO_NIGHT);
     CHECK(!unlink(PREFS));
     CHECK(put_pref(V2_PREFS,"DC2 161000010\n") && load_settings(&old)<0);
-    CHECK(put_pref(V2_PREFS,"DC2 151000110\n") && load_settings(&old)==1 && old.face==MATRIX);
+    CHECK(put_pref(V2_PREFS,"DC2 151000110\n") && load_settings(&old)==1 && old.face==MATRIX && !old.scene);
     choice=old; choice.face=TECH; save_settings();
-    CHECK(!save_error && load_settings(&old)==1 && old.face==TECH);
-    CHECK(!unlink(PREFS) && load_settings(&old)==1 && old.face==MATRIX);
+    CHECK(!save_error && load_settings(&old)==1 && old.face==TECH && !old.scene);
+    CHECK(!unlink(PREFS) && load_settings(&old)==1 && old.face==MATRIX && !old.scene);
     CHECK(!unlink(V2_PREFS));
     CHECK(put_pref(V3_PREFS,"DC3 103000110\n") && load_settings(&old)<0);
     save_settings();
     CHECK(save_error && access(PREFS,F_OK)<0 && errno==ENOENT);
     CHECK(put_pref(V3_PREFS,"DC3 101000110\n") && load_settings(&old)==1 && old.font==1);
+    CHECK(!old.scene);
     choice=old; choice.font=FONT_ROMAN; save_settings();
     CHECK(!save_error && load_settings(&old)==1 && old.font==FONT_ROMAN &&
           old.night==AUTO_NIGHT && old.icons && old.rotation==CW90);

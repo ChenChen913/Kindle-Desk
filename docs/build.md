@@ -1,4 +1,4 @@
-# 从公开源码构建 daily-v37
+# 从公开源码构建 daily-v38
 
 [首页](../README.md) · [试用与恢复](install.md) · [测试记录](verification.md) · [贡献](../CONTRIBUTING.md) · [English](#english)
 
@@ -14,7 +14,7 @@
 | [tools](../tools) | 编译、时区和城市表、绘制对照、试用包校验及只读统计 |
 | [tools/next](../tools/next) | 指南、文字速查、清单编辑器、传送页面和资讯预览 |
 | [tests](../tests) | C 测试、离屏绘图、伪设备与 Python 回归。旧版分页用合成小样 |
-| [images/daily-v37](../images/daily-v37) | 公开插图和哈希清单。其余回归图由程序本地生成 |
+| [images/daily-v38](../images/daily-v38) | 公开插图和哈希清单。其余回归图由程序本地生成 |
 
 ## 复现环境
 
@@ -23,7 +23,7 @@
 在可写的短路径下打开 PowerShell。先将 Zig 0.14.1 加入 PATH，或将 `ZIG` 环境变量设为它的完整可执行文件路径。Git 安装在自选目录时将 `CLOCK_CHECK_SH` 改为对应路径。命令不依赖虚拟环境激活策略。
 
 ```powershell
-git clone --branch daily-v37-pw3.1 --depth 1 https://github.com/ChenChen913/Kindle-Desk.git
+git clone --branch daily-v38-pw3.1 --depth 1 https://github.com/ChenChen913/Kindle-Desk.git
 Set-Location -LiteralPath '.\Kindle-Desk'
 $env:CLOCK_CHECK_SH = Join-Path (Split-Path (Split-Path (Get-Command git.exe).Source)) 'bin\sh.exe'
 $env:PYTHONUTF8 = '1'
@@ -37,7 +37,7 @@ $py = '.\.venv\Scripts\python.exe'
 
 `tools/full.py` 顺序执行三套编译、模拟、图文指南、传输和联网模块的离线测试、制包与恢复演练。不要使用 Python 的 `-O`。任何步骤失败时先查第一条报错。首次安装依赖与下载上游源包需要联网。构建脚本核对固定摘要，后续可复用先前成功的本地 `.deps`。请只使用自己生成的缓存。自备转换器可指定 `EPUB3_KINDLE`，此时由你核验其来源与版本。
 
-成功后检查 `dist/Kindle-Desk-daily-v37-pw3.1.zip` 与 `.zip.sha256`。本版锁定 [11 项待复制内容](../tools/preflight.py)。程序的参考 SHA-256 为 `47c7a2f01213ab4ede06b21407ebe9b9887bd944ab208809520bbacd0f3eafa7`。外层 ZIP 的压缩实现、电脑端文档与换行可能随环境而变。以发布页摘要核对下载文件，独立构建时逐个核对待复制内容。
+成功后检查 `dist/Kindle-Desk-daily-v38-pw3.1.zip` 与 `.zip.sha256`。本版锁定 [11 项待复制内容](../tools/preflight.py)。程序的参考 SHA-256 为 `888dde2d811caee4c9e46401224039f4227143014cef9d64083c754b8f7cb15d`。外层 ZIP 的压缩实现、电脑端文档与换行可能随环境而变。以发布页摘要核对下载文件，独立构建时逐个核对待复制内容。
 
 ## 按需分步复测
 
@@ -71,6 +71,6 @@ $py = '.\.venv\Scripts\python.exe'
 
 ## English
 
-The complete v37 application builds without device files. Use Windows x64, Python 3.13, Git for Windows with sh, Zig 0.14.1, Microsoft Edge and a WSL distribution named Ubuntu with Python 3, OpenSSL and qemu-arm. Run the first PowerShell block above. Set `ZIG` or `CLOCK_CHECK_SH` explicitly if the tools are installed elsewhere. The first run fetches versioned dependencies and verifies the hashes of the native sources and pinned converter.
+The complete v38 application builds without device files. Use Windows x64, Python 3.13, Git for Windows with sh, Zig 0.14.1, Microsoft Edge and a WSL distribution named Ubuntu with Python 3, OpenSSL and qemu-arm. Run the first PowerShell block above. Set `ZIG` or `CLOCK_CHECK_SH` explicitly if the tools are installed elsewhere. The first run fetches versioned dependencies and verifies the hashes of the native sources and pinned converter.
 
 For the application alone run `python -B tools/build_static.py`. The output is `build/kindle/clock-daily`. The full pipeline builds the two simulations, checks orientation, the calendar, connectivity fixtures, the illustrated guide, and a temporary mock install and recovery. It writes the ZIP and SHA-256 to `dist/`. No device is accessed. Build changes independently before updating any locked release hashes. The pre-release supports only the [listed PW3 configuration](install.md#english).

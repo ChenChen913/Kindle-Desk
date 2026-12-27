@@ -59,7 +59,7 @@ def simulate():
                     shutil.copyfile(root / arch / "build" / name, proof / name)
         print(f"{len(host[0])} screen/orientation pairs, {sum(host[0].values())} draws per target")
         print(f"{len(host[1])} equal PNG pairs, 10592 calendar rows")
-        pictures = ROOT / "images/daily-v37"
+        pictures = ROOT / "images/daily-v38"
         records = json.loads((pictures / "manifest.json").read_text("utf8"))["images"]
         if len(records) != 12 or {Path(i["path"]).name for i in records} != {p.name for p in pictures.glob("*.png")}:
             raise ValueError("Missing or unlisted public figures")

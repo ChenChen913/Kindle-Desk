@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Kindle Desk",
-  "release": "daily-v37",
+  "release": "daily-v38",
   "documented_on": "2026-12-27",
   "scope": "one owner-identified device with a working native launcher",
   "device": {
@@ -72,9 +72,11 @@
   ],
   "validation": {
     "device_news_fetch": "daily-v36",
-    "installed_and_read_back": "daily-v37",
-    "device_startup_v37": "pending",
-    "device_weather_visual_review_v37": "pending",
+    "installed_and_read_back": "daily-v38",
+    "device_startup_v37": "confirmed",
+    "device_startup_v38": "pending",
+    "device_weather_visual_review_v38": "pending",
+    "device_weather_visual_review_v37": "owner feedback on snow icon and scene default",
     "device_visual_review_v36": "pending",
     "simulated_screens_compared": 356,
     "other_models": "untested",
@@ -102,7 +104,7 @@
     "device_registered_at_modification": true
   },
   "public_release": {
-    "tag": "daily-v37-pw3.1",
+    "tag": "daily-v38-pw3.1",
     "type": "prerelease",
     "full_application_source": true,
     "install": "manual-first-install",

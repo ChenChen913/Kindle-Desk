@@ -19,7 +19,9 @@ enum { FONT_ROMAN=3, FONT_COUNT };
 typedef struct {
     int rotation,face,font,lite,twelve,no_colon,night,icons,scene;
 } Settings;
-static Settings choice={.rotation=CW90,.icons=1};
+/* An absent scene flag means on. DC2 through DC4 store an explicit choice. */
+#define DISPLAY_DEFAULTS { .rotation=CW90, .icons=1, .scene=1 }
+static Settings choice=DISPLAY_DEFAULTS;
 static int menu, save_error;
 static long long dismiss_at;
 static unsigned int pressed_at;
@@ -58,7 +60,8 @@ static int load_settings(Settings *out)
     const char *maxima=limits[version];
     if (n!=(version?14:9) || b[0]!='D' || b[1]!='C' || b[2]!='1'+version ||
         b[3]!=' ' || b[n-1]!='\n') return -1;
-    int field[9]={0,0,0,0,0,0,0,1,0};
+    const Settings defaults=DISPLAY_DEFAULTS;
+    int field[9]={0,0,0,0,0,0,0,defaults.icons,defaults.scene};
     for (int i=0;maxima[i];i++) {
         if (b[i+4]<'0' || b[i+4]>maxima[i]) return -1;
         field[i]=b[i+4]-'0';

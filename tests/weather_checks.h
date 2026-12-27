@@ -147,7 +147,8 @@ static int check_weather_row(Point s)
 static int check_weather_ui(int r,struct tm t)
 {
     panel.rotation=(Rotation)r;
-    choice=(Settings){.face=CALENDAR,.rotation=r,.icons=1,.font=1};
+    choice=(Settings)DISPLAY_DEFAULTS;
+    choice.rotation=r; choice.font=1;
     Point s=logical_size(panel);
     menu=CLOCK_VIEW;
     long long at=1797748080;
@@ -166,7 +167,11 @@ static int check_weather_ui(int r,struct tm t)
                           r==1 && wx.status==WX_DNS?"weather-dns":NULL));
     }
     wx.status=WX_IDLE;
+    Settings saved_weather;
+    CHECK(choice.scene && !tap(wx_box(s,WX_EDGES)) && !choice.scene && render_test(&t,NULL));
+    CHECK(load_settings(&saved_weather)==1 && !saved_weather.scene);
     CHECK(!tap(wx_box(s,WX_EDGES)) && choice.scene && render_test(&t,NULL));
+    CHECK(load_settings(&saved_weather)==1 && saved_weather.scene);
     CHECK(!tap(wx_box(s,WX_REFRESH)) && !wx.due);
     wx.data=sample;
     wx.due=at+7200;
